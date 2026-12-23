@@ -100,11 +100,17 @@ export function initSurface(root, reducedMotion) {
   }
 
   // Fit this surface into the free space: below the menu, above the text panel.
+  // Right edge of the intro text, so the shape never runs under it
+  function textRight() {
+    const left = root.getBoundingClientRect().left;
+    return Math.max(...[...root.querySelectorAll('.hero-text > p, .roles')].map((el) => el.getBoundingClientRect().right - left));
+  }
+
   function layout(instant = false) {
     if (!W) return;
     const wide = getComputedStyle(panel).position === 'absolute';
     const area = wide
-      ? { l: W * 0.41, r: W * 0.97, t: 32, b: panel.offsetTop - 28 }
+      ? { l: Math.max(W * 0.41, textRight() + 16), r: W * 0.97, t: 32, b: panel.offsetTop - 28 }
       : { l: W * 0.05, r: W * 0.95, t: 16, b: H - 20 };
     const c = Math.cos(yaw), s = Math.sin(yaw);
     let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
