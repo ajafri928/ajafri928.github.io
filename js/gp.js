@@ -4,8 +4,8 @@
 export function randomPlate(rand = Math.random) {
   // Sum of standing waves, like the modes of a vibrating plate.
   const modes = Array.from({ length: 5 }, () => ({
-    m: 0.6 + rand() * 2,
-    n: 0.6 + rand() * 2,
+    m: 2 + rand() * 3,
+    n: 2 + rand() * 3,
     p: rand() * Math.PI * 2,
     q: rand() * Math.PI * 2,
     a: 0.5 + rand() * 0.6,

@@ -114,14 +114,14 @@ export function initHeatmap(root) {
   const slider = root.querySelector('input[type=range]');
   const pct = root.querySelector('[data-pct]');
   const score = root.querySelector('[data-r2]');
-  const close = root.querySelector('[data-close]');
+  const miss = root.querySelector('[data-miss]');
   const N = 26;
   const points = [];
   for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) points.push({ x: i / (N - 1), y: j / (N - 1) });
   const rand = seeded(21);
   const plate = randomPlate(rand);
   // Sensor-like noise, so the score is earned rather than perfect.
-  const truth = points.map((p) => plate(p.x, p.y) + (rand() - 0.5) * 0.05);
+  const truth = points.map((p) => plate(p.x, p.y) + (rand() - 0.5) * 0.03);
   const order = points.map((_, i) => [rand(), i]).sort((a, b) => a[0] - b[0]).map((o) => o[1]);
 
   function paint(canvas, value) {
@@ -143,15 +143,17 @@ export function initHeatmap(root) {
     const n = Math.round((+slider.value / 100) * points.length);
     const known = new Set(order.slice(0, n));
     const samples = [...known].map((i) => ({ ...points[i], v: truth[i] }));
-    const { mean } = fit(samples, points, { length: 0.2, noise: 4e-3 });
+    const { mean } = fit(samples, points, { length: 0.1, noise: 4e-3 });
     const missing = order.slice(n);
     paint(gaps, (i) => (known.has(i) ? truth[i] : null));
     paint(rebuilt, (i) => mean[i]);
     pct.textContent = `${slider.value}%`;
     // Scored only on the cells the model never saw.
-const fitness = Math.max(0, r2(missing.map((i) => truth[i]), missing.map((i) => mean[i])));
+    const fitness = Math.max(0, r2(missing.map((i) => truth[i]), missing.map((i) => mean[i])));
+    // Average error, as a share of the full range of readings
+    const off = missing.reduce((sum, i) => sum + Math.abs(truth[i] - mean[i]), 0) / missing.length;
     score.textContent = `(R² ${fitness.toFixed(3)})`;
-    close.textContent = fitness > 0.97 ? 'Nearly perfect' : fitness > 0.85 ? 'Pretty close' : fitness > 0.5 ? 'Rough guess' : 'Way off';
+    miss.textContent = `${(off * 100).toFixed(1)}%`;
   }
   slider.addEventListener('input', () => {
     if (!queued) { queued = true; requestAnimationFrame(render); }
