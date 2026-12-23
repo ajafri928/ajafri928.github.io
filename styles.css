@@ -6,6 +6,12 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: Shrikhand;
+  src: url(assets/shrikhand.woff2) format('woff2');
+  font-display: swap;
+}
+
 :root {
   --bg: #20070f;
   --tile: #300e19;
@@ -77,7 +83,10 @@ h4 { font-size: 1rem; font-weight: 600; }
   padding: 4rem var(--gutter) 3.25rem; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start;
 }
 .hero-text a { pointer-events: auto; }
-h1 { font-size: clamp(3.6rem, 9vw, 8.5rem); line-height: 0.88; letter-spacing: -0.055em; margin-left: -0.05em; }
+h1 {
+  font: 400 clamp(4.4rem, 10.5vw, 9rem)/0.88 Shrikhand, Archivo, serif; letter-spacing: -0.01em; color: var(--gold);
+  text-shadow: 0.005em 0.005em 0 #96142f, 0.010em 0.010em 0 #96142f, 0.015em 0.015em 0 #96142f, 0.020em 0.020em 0 #96142f, 0.025em 0.025em 0 #96142f, 0.030em 0.030em 0 #96142f, 0.035em 0.035em 0 #96142f, 0.040em 0.040em 0 #96142f, 0.045em 0.045em 0 #96142f;
+}
 /* Left column stays in its half; the surface panel owns the right */
 .hero-text p, .roles, .actions { max-width: min(30rem, 50%); }
 .hero-text p, .roles li { text-wrap: pretty; }
