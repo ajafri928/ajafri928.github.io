@@ -82,6 +82,8 @@ h1 .narrow { display: none; }
 .hero-text p, .roles li { text-wrap: pretty; }
 .hero-text p { margin-top: 1em; font-size: 1.5em; font-weight: 500; line-height: 1.35; text-wrap: balance; }
 .hero-text .seeking { margin-top: 0.35em; font-size: 1.15em; color: var(--soft); }
+.seeking span { display: block; }
+@media (min-width: 1200px) and (max-height: 680px) { .seeking span { display: inline; } }
 .roles { display: grid; gap: 0.6em; margin-top: 1.4em; font-size: 1.05em; line-height: 1.4; text-align: left; }
 .roles li { display: flex; gap: 0.75em; color: var(--soft); }
 .roles strong { color: var(--text); font-weight: 600; }
