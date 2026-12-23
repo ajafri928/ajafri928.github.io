@@ -1,6 +1,7 @@
 import { initSurface } from './surface.js';
 import { initGuard, initHeatmap } from './demos.js';
 import { initJuggle } from './juggle.js';
+import { initFunk } from './funk.js';
 import { initRush } from './rush.js';
 
 const $ = (s) => document.querySelector(s);
@@ -32,6 +33,7 @@ addEventListener('pointermove', (e) => {
   tile.style.setProperty('--my', `${e.clientY - r.top}px`);
 }, { passive: true });
 
+initFunk($('.funk'), reducedMotion);
 initJuggle($('.soccer'));
 initRush($('.course'), $('#d-rush'));
 
