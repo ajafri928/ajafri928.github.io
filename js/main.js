@@ -11,12 +11,37 @@ initHeatmap($('.heatmap'));
 /* Rail: mark the section crossing the middle of the screen */
 const railLinks = $$('.rail a');
 const sections = railLinks.map((a) => $(a.hash));
-function markSection() {
-  let current = 0;
-  sections.forEach((el, i) => { if (el.getBoundingClientRect().top <= innerHeight / 2) current = i; });
+let heading = 0; // set while the page is on its way to a clicked section
+function light(current) {
   railLinks.forEach((a, i) => (i === current ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
 }
-addEventListener('scroll', markSection, { passive: true });
+function arriveSoon() {
+  clearTimeout(heading);
+  heading = setTimeout(() => { heading = 0; }, 250);
+}
+function markSection() {
+  if (heading) return;
+  let current = 0;
+  sections.forEach((el, i) => { if (el.getBoundingClientRect().top <= innerHeight / 2) current = i; });
+  // The last section may be too short to reach the middle
+  if (scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2) current = sections.length - 1;
+  light(current);
+}
+// A clicked link lights up at once and stays lit until the page gets there
+addEventListener('click', (e) => {
+  const link = e.target.closest?.('a[href^="#"]');
+  const i = link ? railLinks.findIndex((a) => a.hash === link.hash) : -1;
+  if (i < 0) return;
+  light(i);
+  arriveSoon();
+});
+// Scrolling by hand takes over straight away
+['wheel', 'touchmove', 'keydown'].forEach((type) => addEventListener(type, (e) => {
+  if (type === 'keydown' && e.key === 'Enter') return;
+  clearTimeout(heading);
+  heading = 0;
+}, { passive: true }));
+addEventListener('scroll', () => { if (heading) arriveSoon(); else markSection(); }, { passive: true });
 // Also catches layout shifts, such as fonts loading or a phone being turned
 new ResizeObserver(markSection).observe(document.body);
 addEventListener('resize', markSection);

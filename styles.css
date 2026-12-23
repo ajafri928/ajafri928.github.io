@@ -13,7 +13,7 @@
   --line: #383233;
   --edge: #8a7f81;       /* hover outline */
   --text: #f5f2f1;
-  --soft: #b9b1b0;       /* supporting text */
+  --soft: #d9d2d0;       /* supporting text */
   --accent: #a8243f;     /* garnet: actions and the current choice */
   --accent-up: #bf2d4a;
   --mark: #dd5a74;       /* garnet light enough for thin lines on dark */
@@ -61,7 +61,7 @@ h4 { font-size: 1rem; font-weight: 600; }
 }
 .rail a {
   position: relative; display: grid; place-items: center; width: 3rem; height: 3rem;
-  border-radius: 0.8rem; color: var(--soft); text-decoration: none; transition: background-color 0.2s, color 0.2s;
+  border-radius: 0.8rem; color: var(--soft); text-decoration: none; transition: background-color 0.12s, color 0.12s;
 }
 .rail a:hover { background: var(--raised); color: var(--text); }
 .rail a[aria-current] { background: var(--accent); color: #fff; }
