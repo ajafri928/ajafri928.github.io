@@ -109,13 +109,13 @@ function draw(canvas, g) {
   const ox = (W - COLS * s) / 2, oy = (H - (ROWS * tilt - lift) * s) / 2;
   const X = (x) => ox + x * s, Y = (y, z = 0) => oy + (y * tilt - z) * s;
 
-  ctx.fillStyle = '#3b101b';
+  ctx.fillStyle = '#1f1b1c';
   ctx.beginPath(); ctx.roundRect(X(-0.2), Y(-0.2), (COLS + 0.4) * s, (ROWS + 0.4) * tilt * s, s * 0.3); ctx.fill();
-  ctx.fillStyle = '#441725';
+  ctx.fillStyle = '#272324';
   for (let r = 0; r < ROWS; r++) for (let c = r % 2; c < COLS; c += 2) ctx.fillRect(X(c), Y(r), s, s * tilt);
 
   const sphere = (o, radius, light, dark) => {
-    ctx.fillStyle = 'rgb(20 4 9 / 0.55)';
+    ctx.fillStyle = 'rgb(5 4 4 / 0.55)';
     ctx.beginPath(); ctx.ellipse(X(o.x), Y(o.y) + s * 0.12, radius * s, radius * s * 0.55, 0, 0, 7); ctx.fill();
     const cy = Y(o.y, radius * 0.7), fill = ctx.createRadialGradient(X(o.x) - radius * s * 0.35, cy - radius * s * 0.4, 0, X(o.x), cy, radius * s);
     fill.addColorStop(0, light); fill.addColorStop(1, dark);
@@ -125,22 +125,22 @@ function draw(canvas, g) {
 
   const items = [];
   for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) if (wall(c, r)) items.push([r + 0.99, () => {
-    ctx.fillStyle = '#96142f'; ctx.fillRect(X(c), Y(r + 1, lift), s + 0.5, lift * s);
-    ctx.fillStyle = '#d63e30'; ctx.fillRect(X(c), Y(r, lift), s + 0.5, s * tilt + 0.5);
+    ctx.fillStyle = '#3d3637'; ctx.fillRect(X(c), Y(r + 1, lift), s + 0.5, lift * s);
+    ctx.fillStyle = '#6f6567'; ctx.fillRect(X(c), Y(r, lift), s + 0.5, s * tilt + 0.5);
   }]);
   g.pickups.forEach((p) => { if (!p.taken) items.push([p.y, () => {
     const q = s * 0.2, cy = Y(p.y, 0.2);
-    ctx.fillStyle = '#ffce7c';
+    ctx.fillStyle = '#f5f2f1';
     ctx.beginPath(); ctx.moveTo(X(p.x), cy - q * 1.2); ctx.lineTo(X(p.x) + q, cy); ctx.lineTo(X(p.x), cy + q * 1.2); ctx.lineTo(X(p.x) - q, cy); ctx.fill();
   }]); });
-  items.push([g.ball.y, () => sphere(g.ball, R, '#ffffff', '#e9c9bf')]);
+  items.push([g.ball.y, () => sphere(g.ball, R, '#ffffff', '#b9b1b0')]);
   items.push([g.enemy.y, () => {
-    sphere(g.enemy, 0.34, '#c79bff', '#6a35c9');
+    sphere(g.enemy, 0.34, '#e2607a', '#8a1a32');
     const e = g.enemy, a = Math.atan2(g.ball.y - e.y, g.ball.x - e.x);
     for (const side of [-0.12, 0.12]) {
       const ex = X(e.x + side + Math.cos(a) * 0.08), ey = Y(e.y + Math.sin(a) * 0.08, 0.28);
       ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(ex, ey, s * 0.085, 0, 7); ctx.fill();
-      ctx.fillStyle = '#20070f'; ctx.beginPath(); ctx.arc(ex + Math.cos(a) * s * 0.03, ey + Math.sin(a) * s * 0.03, s * 0.045, 0, 7); ctx.fill();
+      ctx.fillStyle = '#121011'; ctx.beginPath(); ctx.arc(ex + Math.cos(a) * s * 0.03, ey + Math.sin(a) * s * 0.03, s * 0.045, 0, 7); ctx.fill();
     }
   }]);
   items.sort((a, b) => a[0] - b[0]).forEach(([, paint]) => paint());

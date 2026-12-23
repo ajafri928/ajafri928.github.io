@@ -81,7 +81,7 @@ export function r2(truth, guess) {
   return 1 - res / tot;
 }
 
-const STOPS = [[86, 14, 38], [150, 20, 52], [214, 62, 48], [246, 142, 70], [255, 206, 124], [255, 243, 209]];
+const STOPS = [[32, 24, 27], [82, 24, 40], [146, 34, 58], [186, 66, 84], [212, 146, 148], [243, 232, 229]];
 export function heat(t) {
   const p = Math.min(0.9999, Math.max(0, t)) * (STOPS.length - 1);
   const i = Math.floor(p), f = p - i;

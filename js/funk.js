@@ -1,5 +1,4 @@
 // Big mismatched lettering: fills the width, bulges near the pointer, reshuffles on tap.
-const COLORS = ['#ffce7c', '#ff7058', '#fdf1ee', '#f68e46'];
 const WIDTHS = [62, 125, 80, 110, 70, 100];
 
 export function initFunk(root, reducedMotion) {
@@ -24,16 +23,14 @@ export function initFunk(root, reducedMotion) {
   }
 
   function shuffle() {
-    let color = -1, width = -1;
+    let width = -1;
     for (const l of letters) {
-      // Never repeat a neighbour's color or width
-      color = (color + 1 + Math.floor(rand() * (COLORS.length - 1))) % COLORS.length;
+      // Never repeat a neighbour's width
       width = (width + 1 + Math.floor(rand() * (WIDTHS.length - 1))) % WIDTHS.length;
-      l.el.style.color = COLORS[color];
       l.el.style.fontStretch = `${WIDTHS[width]}%`;
       l.el.style.fontWeight = 500 + Math.round(rand() * 3) * 100;
       const edge = l.el === l.el.parentNode.firstChild || l.el === l.el.parentNode.lastChild;
-      l.turn = (rand() - 0.5) * (edge ? 6 : 15);
+      l.turn = (rand() - 0.5) * (edge ? 4 : 9);
       l.rise = (rand() - 0.5) * 0.09;
       pose(l);
     }
