@@ -33,7 +33,6 @@ const PLACES = {
   trainer: ['AI sales role-play trainer', '#trainer'],
   vibration: ['Vibration data reconstruction', '#vibration'],
   lifeline: ['Lifeline Link', '#lifeline'],
-  mama: ["Mama Henry's", '#mama-henrys'],
   rush: ['Obstacle Rush', '#obstacle-rush'],
   cert: ['AWS Cloud Practitioner certification', '#credentials'],
 };

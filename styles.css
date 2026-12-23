@@ -162,8 +162,6 @@ figcaption { margin-top: 0.6rem; font-size: 0.9375rem; color: var(--ink-soft); }
 .flow h4 { font-size: 1.25rem; font-stretch: 112%; letter-spacing: -0.015em; }
 .flow p { margin-top: 0.35rem; max-width: 32rem; }
 
-.browser-view { height: clamp(20rem, 40vw, 33rem); overflow-y: auto; border-radius: 6px; border: 1px solid var(--line); overscroll-behavior: auto; }
-.browser-view img { width: 100%; }
 
 /* About */
 .about { padding-block: clamp(5rem, 9vw, 8rem); }
