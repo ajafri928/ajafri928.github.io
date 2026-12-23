@@ -35,16 +35,42 @@ addEventListener('pointermove', (e) => {
 initFunk($('.funk'), reducedMotion);
 initRush($('.course'), $('#d-rush'));
 
-/* Voice bars in the trainer tile */
-$$('.bars').forEach((bars, row) => {
-  for (let i = 0; i < 34; i++) {
-    const bar = document.createElement('i');
-    const h = 0.25 + 0.75 * Math.abs(Math.sin(i * 0.9 + row * 2) * Math.cos(i * 0.31 + row));
-    bar.style.height = `${Math.round(h * 100)}%`;
-    bar.style.animationDelay = `${-(i * 137) % 700}ms`;
-    bars.append(bar);
-  }
-});
+/* Sales trainer: a two-choice sample conversation */
+{
+  const chat = $('.chat');
+  const log = chat.querySelector('.chat-log');
+  const pick = chat.querySelector('.chat-pick');
+  const again = chat.querySelector('.chat-again');
+  const opening = log.innerHTML;
+  const REPLIES = {
+    ask: { buyer: 'Honestly? Their deliveries are always late.', good: true, tip: 'Good question. You found a real problem to solve.' },
+    push: { buyer: "I don't think this is for me.", good: false, tip: "Too pushy. You never asked what they need." },
+  };
+  const line = (kind, name, text) => {
+    const p = document.createElement('p');
+    const b = document.createElement('b');
+    p.className = kind;
+    b.textContent = name;
+    p.append(b, text);
+    return p;
+  };
+  pick.addEventListener('click', (e) => {
+    const button = e.target.closest('[data-reply]');
+    if (!button) return;
+    const { buyer, good, tip } = REPLIES[button.dataset.reply];
+    const feedback = line(good ? 'tip good' : 'tip', 'Feedback', tip);
+    log.append(line('seller', 'You', button.textContent.trim()), line('buyer', 'AI buyer', buyer), feedback);
+    pick.hidden = true;
+    again.hidden = false;
+    again.focus({ preventScroll: true });
+  });
+  again.addEventListener('click', () => {
+    log.innerHTML = opening;
+    pick.hidden = false;
+    again.hidden = true;
+    pick.querySelector('button').focus({ preventScroll: true });
+  });
+}
 
 /* Projects: one at a time, by tab, button, arrow key or swipe */
 {

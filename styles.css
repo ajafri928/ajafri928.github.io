@@ -232,15 +232,22 @@ figcaption { margin-top: 0.45rem; font-size: 0.875rem; color: var(--soft); }
 .phones-crop img + img { left: auto; right: 8%; top: 5rem; }
 .project:hover .phones-crop img { transform: translateY(-1rem); }
 .project:hover .phones-crop img + img { transform: translateY(-3.25rem); }
-.voice { min-height: 13rem; background: #441725; }
-.voice { display: flex; flex-direction: column; justify-content: center; gap: 1.1rem; padding: 0 var(--pad); }
-.line { display: flex; align-items: center; gap: 0.9rem; width: 78%; padding: 0.7rem 1rem; border-radius: 1rem; background: var(--gold); color: var(--bg); }
-.line.ai { align-self: flex-end; background: #8f1431; color: #fff; }
-.line img { width: 1.25rem; }
-.bars { flex: 1; display: flex; align-items: center; justify-content: space-between; height: 2.2rem; }
-.bars i { width: 3px; border-radius: 2px; background: currentColor; transform-origin: center; }
-.project:hover .bars i { animation: speak 0.7s ease-in-out infinite alternate; }
-@keyframes speak { to { transform: scaleY(0.35); } }
+.chat { display: flex; flex-direction: column; justify-content: center; gap: 0.7rem; min-height: 25rem; padding: var(--pad); background: var(--raised); }
+.chat-log { display: grid; gap: 0.6rem; }
+.chat-log p { max-width: 82%; width: fit-content; padding: 0.65rem 0.95rem 0.75rem; border-radius: 1rem; line-height: 1.35; animation: say 0.3s ease-out backwards; }
+.chat-log b { display: block; font-size: 0.8125rem; font-weight: 500; opacity: 0.8; }
+.chat-log .buyer { background: #8f1431; color: #fff; border-bottom-left-radius: 0.25rem; }
+.chat-log .seller { justify-self: end; background: var(--gold); color: var(--bg); border-bottom-right-radius: 0.25rem; }
+.chat-log .seller + .buyer { animation-delay: 0.45s; }
+.chat-log .tip { max-width: none; width: auto; background: var(--bg); color: #ff9a8a; font-weight: 500; animation-delay: 1s; }
+.chat-log .good { color: #93e0bb; }
+@keyframes say { from { opacity: 0; transform: translateY(0.4rem); } }
+.chat-pick:not([hidden]) { display: grid; justify-items: end; gap: 0.5rem; }
+.chat-pick button { white-space: normal; text-align: left; font-size: 1rem; background: var(--tile); }
+.chat-pick .i { color: var(--gold); }
+.chat-foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.4rem; font-size: 0.875rem; color: var(--soft); }
+.chat-again { background: var(--tile); }
+.chat-again[hidden] { display: none; }
 /* Out of flow, so the picture fits the card instead of stretching it */
 .course-box { position: relative; min-height: 13rem; }
 .course { position: absolute; inset: 0; width: 100%; height: 100%; background: #2a0b15; }

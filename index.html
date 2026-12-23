@@ -186,13 +186,23 @@
           </div>
         </article>
         <article class="tile project" id="trainer" role="tabpanel" aria-labelledby="tab-trainer">
-          <div class="voice" aria-hidden="true">
-            <div class="line you"><svg class="i" aria-hidden="true"><use href="#i-mic"/></svg><span class="bars"></span></div>
-            <div class="line ai"><img src="assets/logos/gemini.svg" alt="" class="mono"><span class="bars"></span></div>
+          <div class="chat">
+            <div class="chat-log" aria-live="polite">
+              <p class="buyer"><b>AI buyer</b>We already have a supplier. Why should I switch?</p>
+            </div>
+            <div class="chat-pick">
+              <p>What would you say?</p>
+              <button type="button" class="open" data-reply="ask"><svg class="i" aria-hidden="true"><use href="#i-mic"/></svg>What do you wish they did better?</button>
+              <button type="button" class="open" data-reply="push"><svg class="i" aria-hidden="true"><use href="#i-mic"/></svg>We're the best. Sign today!</button>
+            </div>
+            <div class="chat-foot">
+              <p>A short sample. In the real app, you say it out loud.</p>
+              <button type="button" class="open chat-again" hidden>Try again</button>
+            </div>
           </div>
           <div class="project-text">
             <h3>AI sales trainer</h3>
-            <p>Students practice a sales pitch out loud, and an AI plays the customer. I'm building the screens instructors use.</p>
+            <p>Students practice selling out loud, and an AI plays the customer. I built the voice chat screen, practice mode and the pages where teachers review results.</p>
             <ul class="tags"><li>React</li><li>TypeScript</li><li>Gemini</li></ul>
             <div class="project-links"><button type="button" class="button" data-open="d-trainer">See how it works</button></div>
           </div>
@@ -296,7 +306,7 @@
   </dialog>
 
   <dialog id="d-trainer" aria-labelledby="t-trainer">
-    <header class="d-head"><h2 id="t-trainer">AI sales role-play trainer</h2><button type="button" class="close" aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></header>
+    <header class="d-head"><h2 id="t-trainer">AI sales trainer</h2><button type="button" class="close" aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></header>
     <div class="d-body">
     <p class="when">GAMA student team, August 2026 to present</p>
     <p>Marketing students practice consultative selling out loud against an AI buyer, and instructors see how each conversation went. I'm building the instructor-facing frontend.</p>
