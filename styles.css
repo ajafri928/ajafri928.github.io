@@ -288,6 +288,8 @@ dialog .when { color: var(--gold); font-weight: 500; }
 .phones figure { flex: 0 0 11.5rem; }
 .phones img { border-radius: 1rem; }
 .phones figcaption { color: #fff; }
+.results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.results img { width: 100%; height: auto; aspect-ratio: 1.12; object-fit: cover; border-radius: 0.7rem; background: #0d1017; }
 .links { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .tags li { padding: 0.25rem 0.7rem; border-radius: 0.5rem; background: var(--raised); font-size: 0.875rem; }
@@ -340,6 +342,7 @@ dialog .when { color: var(--gold); font-weight: 500; }
   .email a { font-size: clamp(1.1rem, 5.2vw, 1.6rem); }
   .heatmap .slider, .score { grid-column: 1 / -1; }
   .facts { grid-template-columns: 1fr; gap: 0.6rem; }
+  .results { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {

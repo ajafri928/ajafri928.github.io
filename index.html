@@ -240,8 +240,13 @@
     <div class="d-body">
     <p class="when">Asset Hackathon, April 2026</p>
     <dl class="facts"><div><dt>Place</dt><dd>1st of 12</dd></div><div><dt>R² with 40% of the data</dt><dd>0.996</dd></div><div><dt>Team</dt><dd>4 people</dd></div></dl>
-    <p>Our team rebuilt missing values in 3D vibration heatmaps using Gaussian process regression. The model stayed above R² = 0.98 at all three difficulty levels.</p>
-    <p class="soft">The demo on this page runs the same method on a made-up plate, so its scores aren't the hackathon's.</p>
+    <p>Vibration sensors can tell when an older person falls, and where. When readings go missing, that gets much harder. Our team filled in the gaps with Gaussian process regression, and stayed above R² = 0.98 at all three difficulty levels.</p>
+    <div class="results">
+      <figure><img src="assets/vibration-rebuilt.webp" alt="Striped vibration heatmap with bright blue lines marking the rows the model filled in" loading="lazy" width="478" height="412"><figcaption>Rebuilt data. Blue lines are readings we filled in.</figcaption></figure>
+      <figure><img src="assets/vibration-uncertainty.webp" alt="Dark heatmap with bright blocks where the model was least certain" loading="lazy" width="478" height="412"><figcaption>Where the model was less sure. Brighter means less certain.</figcaption></figure>
+      <figure><img src="assets/vibration-surface.webp" alt="The rebuilt data drawn as a 3D surface of peaks and dips" loading="lazy" width="410" height="400"><figcaption>The same data as a 3D surface.</figcaption></figure>
+    </div>
+    <p class="soft">These are our real results from the hardest test, with only 40% of the data. The slider demo on the main page uses made-up data.</p>
     <ul class="tags"><li>Python</li><li>Gaussian process regression</li></ul>
     </div>
   </dialog>
