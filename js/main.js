@@ -1,5 +1,4 @@
 import { initGuard, initHeatmap } from './demos.js';
-import { initFunk } from './funk.js';
 import { initRush } from './rush.js';
 
 const $ = (s) => document.querySelector(s);
@@ -32,7 +31,6 @@ addEventListener('pointermove', (e) => {
   tile.style.setProperty('--my', `${e.clientY - r.top}px`);
 }, { passive: true });
 
-initFunk($('.funk'), reducedMotion);
 initRush($('.course'), $('#d-rush'));
 
 /* Sales trainer: a two-choice sample conversation */
@@ -136,6 +134,16 @@ $$('dialog').forEach((d) => {
 const skills = $$('[data-used]');
 const places = $$('[data-place]');
 const status = $('#skill-status');
+const TABS = { vibration: '#tab-vibration', lifeline: '#tab-lifeline', trainer: '#tab-trainer', rush: '#tab-obstacle-rush' };
+// A project's name in the sentence takes you to its card
+function placeLink(place) {
+  const a = document.createElement('a');
+  const tab = TABS[place.dataset.place] && $(TABS[place.dataset.place]);
+  a.textContent = place.textContent.trim();
+  a.href = tab ? '#projects' : '#research';
+  if (tab) a.addEventListener('click', () => tab.click());
+  return a;
+}
 function choose(button) {
   const isSkill = 'used' in button.dataset;
   const keys = isSkill ? button.dataset.used.split(' ') : [button.dataset.place];
@@ -146,9 +154,12 @@ function choose(button) {
     b.classList.toggle('lit', lit.includes(b));
     b.setAttribute('aria-pressed', String(b === button));
   });
-  const names = new Intl.ListFormat('en').format(lit.slice(1).map((b) => b.textContent.trim()));
-  const name = button.textContent.trim();
-  status.textContent = isSkill ? `Where I've used ${name}: ${names}.` : `${name} uses ${names}.`;
+  const others = lit.slice(1);
+  const names = new Intl.ListFormat('en').formatToParts(others.map((b) => b.textContent.trim()));
+  if (isSkill) {
+    let n = 0;
+    status.replaceChildren(`Where I've used ${button.textContent.trim()}: `, ...names.map((p) => (p.type === 'element' ? placeLink(others[n++]) : p.value)), '.');
+  } else status.replaceChildren(placeLink(button), ` uses ${names.map((p) => p.value).join('')}.`);
 }
 [...skills, ...places].forEach((b) => b.addEventListener('click', () => choose(b)));
 choose(skills[0]);

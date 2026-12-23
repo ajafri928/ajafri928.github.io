@@ -133,12 +133,7 @@ h1 .narrow { display: none; }
 #about .tile { grid-column: span 4; }
 #about .photo { grid-column: span 3; min-height: 16rem; padding: 0; overflow: hidden; }
 #about .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
-.funk { position: relative; display: block; width: 100%; margin: 0.75rem 0 2rem; padding: 0.5rem 0; text-align: left; white-space: nowrap; line-height: 1; cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
-.funk > span { display: block; width: max-content; vertical-align: top; font-size: 9vw; line-height: 1.02; }
-.funk > span > span {
-  display: inline-block; transform-origin: 50% 75%; transition: transform 0.22s cubic-bezier(0.2, 1.4, 0.4, 1);
-}
-.funk .gap { width: 0.28em; }
+.about-line { margin: 1.1rem 0 clamp(1.75rem, 3.5vw, 2.75rem); font-size: clamp(2.6rem, 6.7vw, 6.1rem); font-weight: 600; line-height: 1.05; letter-spacing: -0.045em; text-wrap: balance; }
 .switch { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .switch button { background: var(--raised); }
 #about .offline { grid-column: span 9; display: flex; flex-direction: column; }
@@ -253,6 +248,8 @@ figcaption { margin-top: 0.45rem; font-size: 0.875rem; color: var(--soft); }
 
 /* Skills */
 .skill-status { margin-top: 1.25rem; font-size: 1.1875rem; font-weight: 500; color: var(--text); min-height: 1.6em; }
+.skill-status a { text-decoration-color: var(--mark); text-decoration-thickness: 0.1em; text-underline-offset: 0.22em; }
+.skill-status a:hover { text-decoration-color: currentColor; }
 .skillmap { display: grid; grid-template-columns: minmax(15rem, 4fr) 8fr; gap: var(--gap); margin-top: 0.9rem; }
 .places { display: grid; gap: 0.5rem; align-content: stretch; }
 .places button, .logos button {
