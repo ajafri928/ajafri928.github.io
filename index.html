@@ -238,18 +238,19 @@
   </main>
 
   <dialog id="d-vibration" aria-labelledby="t-vibration">
-    <button type="button" class="close" aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
-    <h2 id="t-vibration">Vibration data reconstruction</h2>
+    <header class="d-head"><h2 id="t-vibration">Vibration data reconstruction</h2><button type="button" class="close" aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></header>
+    <div class="d-body">
     <p class="when">Asset Hackathon, April 2026</p>
     <dl class="facts"><div><dt>Place</dt><dd>1st of 12</dd></div><div><dt>R² with 40% of the data</dt><dd>0.996</dd></div><div><dt>Team</dt><dd>4 people</dd></div></dl>
     <p>Our team rebuilt missing values in 3D vibration heatmaps using Gaussian process regression. The model stayed above R² = 0.98 at all three difficulty levels.</p>
     <p class="soft">The demo on this page runs the same method on a made-up plate, so its scores aren't the hackathon's.</p>
     <ul class="tags"><li>Python</li><li>Gaussian process regression</li></ul>
+    </div>
   </dialog>
 
   <dialog id="d-lifeline" aria-labelledby="t-lifeline">
-    <button type="button" class="close" aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
-    <h2 id="t-lifeline">Lifeline Link</h2>
+    <header class="d-head"><h2 id="t-lifeline">Lifeline Link</h2><button type="button" class="close" aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></header>
+    <div class="d-body">
     <p class="when">Four-person Scrum team, August 2026 to present</p>
     <p>A Java app that matches hurricane victims to shelters and routes their requests to volunteers.</p>
     <ul class="dots">
@@ -266,11 +267,12 @@
     </div>
     <p class="links"><a class="button" href="https://youtu.be/MDycfZbxTks"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>App demo</a><a class="button quiet" href="https://youtu.be/IHKQ3QOQjfw"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>Backend demo</a><a class="button quiet" href="https://github.com/ajafri928/Hurricane-Relief-System"><svg class="i" aria-hidden="true"><use href="#i-code"/></svg>Code</a></p>
     <ul class="tags"><li>Java</li><li>JavaFX</li><li>JUnit</li><li>JSON</li><li>Git</li></ul>
+    </div>
   </dialog>
 
   <dialog id="d-trainer" aria-labelledby="t-trainer">
-    <button type="button" class="close" aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
-    <h2 id="t-trainer">AI sales role-play trainer</h2>
+    <header class="d-head"><h2 id="t-trainer">AI sales role-play trainer</h2><button type="button" class="close" aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></header>
+    <div class="d-body">
     <p class="when">GAMA student team, August 2026 to present</p>
     <p>Marketing students practice consultative selling out loud against an AI buyer, and instructors see how each conversation went. I'm building the instructor-facing frontend.</p>
     <ol class="flow">
@@ -279,17 +281,19 @@
       <li><h3>See the evidence</h3><p>The instructor gets rubric scores backed by transcript quotes and audio. I built the results pages.</p></li>
     </ol>
     <ul class="tags"><li>Next.js</li><li>React</li><li>TypeScript</li><li>FastAPI</li><li>Supabase</li><li>Gemini</li><li>Vitest</li></ul>
+    </div>
   </dialog>
 
   <dialog id="d-rush" aria-labelledby="t-rush">
-    <button type="button" class="close" aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
-    <h2 id="t-rush">Obstacle Rush</h2>
+    <header class="d-head"><h2 id="t-rush">Obstacle Rush</h2><button type="button" class="close" aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></header>
+    <div class="d-body">
     <p class="when">3D Unity game, December 2025</p>
     <div class="rush-bar"><p class="rush-status strong" role="status">Collect all 12 to win</p><button type="button" class="open rush-restart">Restart</button></div>
     <canvas class="rush" tabindex="0" autofocus role="img" aria-label="Obstacle Rush mini game. Move with the arrow keys, press space to restart."></canvas>
     <p class="soft">Arrow keys or WASD to move, space to restart. On a phone, hold where you want to roll. This is a mini browser version. The original is a full 3D game.</p>
     <p>In the original, the ball moves with real physics, the enemy finds its own way around the obstacles, and the game tracks your pickups, wins and losses. I built it in C#, then tuned the controls and difficulty.</p>
     <ul class="tags"><li>Unity</li><li>C#</li><li>NavMesh pathfinding</li><li>Rigidbody physics</li></ul>
+    </div>
   </dialog>
 
   <script type="module" src="js/main.js"></script>

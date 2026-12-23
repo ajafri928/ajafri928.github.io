@@ -48,7 +48,9 @@ $$('.bars').forEach((bars, row) => {
 
 /* Project details */
 $$('[data-open]').forEach((b) => b.addEventListener('click', () => {
-  document.getElementById(b.dataset.open).showModal();
+  const dialog = document.getElementById(b.dataset.open);
+  dialog.showModal();
+  dialog.querySelector('.d-body').scrollTop = 0;
   document.documentElement.style.overflow = 'hidden';
 }));
 $$('dialog').forEach((d) => {
