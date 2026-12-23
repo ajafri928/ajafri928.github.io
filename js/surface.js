@@ -102,9 +102,9 @@ export function initSurface(root, reducedMotion) {
   // Fit this surface into the free space: below the menu, above the text panel.
   function layout(instant = false) {
     if (!W) return;
-    const wide = W > 860;
+    const wide = getComputedStyle(panel).position === 'absolute';
     const area = wide
-      ? { l: W * 0.41, r: W * 0.97, t: 84, b: panel.offsetTop - 28 }
+      ? { l: W * 0.41, r: W * 0.97, t: 32, b: panel.offsetTop - 28 }
       : { l: W * 0.05, r: W * 0.95, t: 16, b: H - 20 };
     const c = Math.cos(yaw), s = Math.sin(yaw);
     let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
@@ -146,7 +146,7 @@ export function initSurface(root, reducedMotion) {
       ctx.lineTo(px[c], py[c]); ctx.lineTo(px[d], py[d]);
       ctx.closePath();
       // Opaque underlay hides what is behind; heat shows only where the model is confident.
-      ctx.fillStyle = '#33060f';
+      ctx.fillStyle = '#3a0c18';
       ctx.fill();
       ctx.fillStyle = `rgba(${r},${g},${bl},${Math.min(1, k * 1.25).toFixed(3)})`;
       ctx.fill();
@@ -172,7 +172,7 @@ export function initSurface(root, reducedMotion) {
     ctx.arc(px[i], py[i], radius, 0, 7);
     ctx.fillStyle = color;
     ctx.fill();
-    ctx.strokeStyle = '#33060f';
+    ctx.strokeStyle = '#3a0c18';
     ctx.lineWidth = 1.2;
     ctx.stroke();
   }

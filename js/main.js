@@ -1,65 +1,100 @@
 import { initSurface } from './surface.js';
 import { initGuard, initHeatmap } from './demos.js';
 
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => [...document.querySelectorAll(s)];
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-initSurface(document.querySelector('.hero'), reducedMotion);
-initGuard(document.querySelector('.guard'), reducedMotion);
-initHeatmap(document.querySelector('.heatmap'));
+initSurface($('.hero'), reducedMotion);
+initGuard($('.guard'), reducedMotion);
+initHeatmap($('.heatmap'));
 
-/* Header: solid once past the hero, and marks the current section */
-const header = document.querySelector('.site-header');
-new IntersectionObserver((entries) => header.classList.toggle('solid', !entries.at(-1).isIntersecting), { rootMargin: '-90px 0px 0px' })
-  .observe(document.querySelector('.hero'));
-
-const markScrolled = () => header.classList.toggle('scrolled', scrollY > 12);
-addEventListener('scroll', markScrolled, { passive: true });
-markScrolled();
-
-const navLinks = [...document.querySelectorAll('.site-header nav a[href^="#"]')];
-const spy = new IntersectionObserver((entries) => {
-  for (const e of entries) {
-    const link = navLinks.find((a) => a.hash === `#${e.target.id}`);
-    if (!link) continue;
-    if (e.isIntersecting) link.setAttribute('aria-current', 'true');
-    else link.removeAttribute('aria-current');
-  }
-}, { rootMargin: '-45% 0px -54%' });
-navLinks.forEach((a) => spy.observe(document.querySelector(a.hash)));
-
-/* Skills: pick one to see where it was used */
-const PLACES = {
-  research: ['Guarded adaptive AI', '#research'],
-  trainer: ['AI sales role-play trainer', '#trainer'],
-  vibration: ['Vibration data reconstruction', '#vibration'],
-  lifeline: ['Lifeline Link', '#lifeline'],
-  rush: ['Obstacle Rush', '#obstacle-rush'],
-  cert: ['AWS Cloud Practitioner certification', '#credentials'],
-};
-const answer = document.querySelector('.skill-answer');
-const skillButtons = [...document.querySelectorAll('[data-used]')];
-function chooseSkill(button) {
-  skillButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
-  const label = document.createElement('span');
-  label.textContent = `Where I've used ${button.textContent}`;
-  const links = button.dataset.used.split(' ').map((key) => {
-    const a = document.createElement('a');
-    [a.textContent, a.href] = PLACES[key];
-    return a;
-  });
-  answer.replaceChildren(label, ...links);
+/* Rail: mark the section crossing the middle of the screen */
+const railLinks = $$('.rail a');
+const sections = railLinks.map((a) => $(a.hash));
+function markSection() {
+  let current = 0;
+  sections.forEach((el, i) => { if (el.getBoundingClientRect().top <= innerHeight / 2) current = i; });
+  railLinks.forEach((a, i) => (i === current ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
 }
-skillButtons.forEach((b) => b.addEventListener('click', () => chooseSkill(b)));
-chooseSkill(skillButtons[0]);
+addEventListener('scroll', markSection, { passive: true });
+addEventListener('resize', markSection);
+markSection();
+
+/* Tiles: light the edge nearest the pointer */
+addEventListener('pointermove', (e) => {
+  const tile = e.target.closest?.('.tile');
+  if (!tile) return;
+  const r = tile.getBoundingClientRect();
+  tile.style.setProperty('--mx', `${e.clientX - r.left}px`);
+  tile.style.setProperty('--my', `${e.clientY - r.top}px`);
+}, { passive: true });
+
+/* Languages */
+const greeting = $('.greeting');
+const helloButtons = $$('[data-hello]');
+helloButtons.forEach((b) => b.addEventListener('click', () => {
+  helloButtons.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+  greeting.textContent = b.dataset.hello;
+  greeting.lang = b.dataset.lang;
+}));
+
+/* Voice bars in the trainer tile */
+$$('.bars').forEach((bars, row) => {
+  for (let i = 0; i < 34; i++) {
+    const bar = document.createElement('i');
+    const h = 0.25 + 0.75 * Math.abs(Math.sin(i * 0.9 + row * 2) * Math.cos(i * 0.31 + row));
+    bar.style.height = `${Math.round(h * 100)}%`;
+    bar.style.animationDelay = `${-(i * 137) % 700}ms`;
+    bars.append(bar);
+  }
+});
+
+/* Project details */
+$$('[data-open]').forEach((b) => b.addEventListener('click', () => {
+  document.getElementById(b.dataset.open).showModal();
+  document.documentElement.style.overflow = 'hidden';
+}));
+$$('dialog').forEach((d) => {
+  d.querySelector('.close').addEventListener('click', () => d.close());
+  d.addEventListener('click', (e) => { if (e.target === d) {
+    const r = d.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close();
+  } });
+  d.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
+});
+
+/* Skills and projects light each other up */
+const skills = $$('[data-used]');
+const places = $$('[data-place]');
+const status = $('#skill-status');
+function choose(button) {
+  const isSkill = 'used' in button.dataset;
+  const keys = isSkill ? button.dataset.used.split(' ') : [button.dataset.place];
+  const lit = [button];
+  if (isSkill) lit.push(...places.filter((p) => keys.includes(p.dataset.place)));
+  else lit.push(...skills.filter((s) => s.dataset.used.split(' ').includes(keys[0])));
+  [...skills, ...places].forEach((b) => {
+    b.classList.toggle('lit', lit.includes(b));
+    b.setAttribute('aria-pressed', String(b === button));
+  });
+  const names = lit.slice(1).map((b) => b.textContent.trim()).join(', ');
+  status.textContent = `${button.textContent.trim()}: ${names}`;
+}
+[...skills, ...places].forEach((b) => b.addEventListener('click', () => choose(b)));
+choose(skills[0]);
 
 /* Copy email */
-const copy = document.querySelector('[data-copy]');
+const copy = $('[data-copy]');
 copy.addEventListener('click', async () => {
+  const label = copy.querySelector('span');
+  const icon = copy.querySelector('use');
   try {
     await navigator.clipboard.writeText(copy.dataset.copy);
-    copy.textContent = 'Copied';
+    label.textContent = 'Copied';
+    icon.setAttribute('href', '#i-check');
   } catch {
-    copy.textContent = 'Select the address to copy it';
+    label.textContent = 'Select the address to copy it';
   }
-  setTimeout(() => { copy.textContent = 'Copy address'; }, 2200);
+  setTimeout(() => { label.textContent = 'Copy address'; icon.setAttribute('href', '#i-copy'); }, 2200);
 });
