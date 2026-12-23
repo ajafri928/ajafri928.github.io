@@ -293,7 +293,7 @@ dialog[open] { display: flex; flex-direction: column; animation: rise 0.28s cubi
 .d-body { container-type: inline-size; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 var(--d-pad) var(--d-pad); }
 dialog h2 { min-width: 0; font-size: clamp(1.15rem, 6vw, 2.3rem); overflow-wrap: anywhere; }
 .d-body > * + * { margin-top: 1.1rem; }
-dialog .when { color: var(--text); font-weight: 500; }
+dialog .when { color: var(--soft); }
 .close { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 0.7rem; background: var(--raised); }
 .close:hover { background: var(--accent); color: #fff; }
 .facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 1rem; }
@@ -306,6 +306,8 @@ dialog .when { color: var(--text); font-weight: 500; }
 .phones figure { flex: 0 0 11.5rem; }
 .phones img { border-radius: 1rem; }
 .phones figcaption { color: #fff; }
+/* All four screens fit once there's room */
+@container (min-width: 36rem) { .phones figure { flex: 1 1 0; min-width: 0; } .phones img { border-radius: 0.8rem; } }
 .results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
 .results img { width: 100%; height: auto; aspect-ratio: 1.12; object-fit: cover; border-radius: 0.7rem; background: #0d1017; }
 .links { display: flex; flex-wrap: wrap; gap: 0.6rem; }
