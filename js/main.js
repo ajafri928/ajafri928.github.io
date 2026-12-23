@@ -18,6 +18,8 @@ function markSection() {
   railLinks.forEach((a, i) => (i === current ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
 }
 addEventListener('scroll', markSection, { passive: true });
+// Also catches layout shifts, such as fonts loading or a phone being turned
+new ResizeObserver(markSection).observe(document.body);
 addEventListener('resize', markSection);
 markSection();
 
