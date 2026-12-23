@@ -345,6 +345,9 @@ dialog .when { color: var(--soft); }
 
 @media (max-width: 620px) {
   .contact > .link { grid-column: 1 / -1; }
+  .link { grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem; padding-block: 0.9rem; }
+  .link strong { margin: 0; }
+  .link > .i { order: 1; }
   /* Photo and hobbies share a row */
   #about .photo { grid-column: span 5; min-height: 11.5rem; }
   #about .offline { grid-column: span 7; padding: 0.25rem 0 0.25rem 0.4rem; border: 0; background: none; }
@@ -358,6 +361,8 @@ dialog .when { color: var(--soft); }
   .places button { padding: 0.7rem 0.75rem; gap: 0.55rem; line-height: 1.2; font-size: 0.875rem; }
   .logos { grid-template-columns: repeat(3, 1fr); }
   .logos button { font-size: 0.8125rem; }
+  .logos button:last-child { grid-column: 1 / -1; flex-direction: row; }
+  .logos button:last-child img { width: 1.5rem; height: 1.5rem; }
   .tabs { grid-template-columns: 1fr 1fr; justify-content: stretch; }
   [data-next] .name { display: none; }
   .tabs button { padding: 0.65rem 0.75rem; gap: 0.5rem; font-size: 0.875rem; }
