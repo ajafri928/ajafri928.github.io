@@ -1,5 +1,6 @@
 import { initGuard, initHeatmap } from './demos.js';
 import { initRush } from './rush.js';
+import { initWaves } from './waves.js';
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -203,3 +204,6 @@ copy.addEventListener('click', async () => {
   }
   setTimeout(() => { label.textContent = 'Copy address'; icon.setAttribute('href', '#i-copy'); }, 2200);
 });
+
+/* Decoration goes last, so it can never hold up the rest of the page */
+initWaves($('.waves'), reducedMotion);
