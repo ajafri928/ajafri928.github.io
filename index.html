@@ -1,175 +1,296 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Abaan Jafri</title>
-  <link rel="stylesheet" href="styles.css" />
+  <meta name="description" content="Abaan Jafri is a computer science student at the University of South Carolina working on machine learning and security.">
+  <meta property="og:title" content="Abaan Jafri">
+  <meta property="og:description" content="Computer science student working on machine learning and security. Projects, research and experience.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ajafri928.github.io/">
+  <link rel="canonical" href="https://ajafri928.github.io/">
+  <meta name="theme-color" content="#2a0710">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
-  <header>
-    <h1>Abaan Jafri</h1>
-    <nav>
+  <a class="skip" href="#research">Skip to content</a>
+
+  <header class="site-header">
+    <a class="home" href="#top">Abaan Jafri</a>
+    <nav aria-label="Main">
+      <a href="#research">Research</a>
+      <a href="#projects">Projects</a>
       <a href="#about">About</a>
-      <a href="#resume">Resume</a>
-      <a href="#problem">Problem Statement</a>
-      <a href="#skills">Skills</a>
-      <a href="#affinity">Affinity Diagram</a>
-      <a href="#sketches">Sketches</a>
-      <a href="#repos">Repositories</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
 
   <main>
-
-    <!-- About Section -->
-    <section id="about">
-      <h2>About Me</h2>
-
-      <img src="IMG_5921.jpeg" alt="Abaan Jafri" class="profile-photo">
-
-      <p>
-        I am Abaan Jafri, a freshman at the University of South Carolina majoring in Computer Science.
-        I am passionate about cybersecurity and enjoy exploring new technologies while building the foundation
-        for a future career in the cybersecurity field.
-      </p>
-    </section>
-
-    <!-- Resume Section -->
-    <section id="resume" class="resume-clean">
-      <h2>Resume</h2>
-      <p>You can view or download my full professional resume below.</p>
-
-      <div class="links-row">
-        <a class="btn" href="Abaan_Jafri_Resume.pdf" target="_blank">View Resume (PDF)</a>
-        <a class="btn btn-ghost" href="Abaan_Jafri_Resume.pdf" download>Download Resume</a>
-        <a class="btn" href="resume.html?v=2" target="_blank">View Resume (HTML)</a>
+    <section class="hero" id="top">
+      <canvas role="img" aria-label="A 3D surface being reconstructed from a handful of measurements"></canvas>
+      <div class="hero-text">
+        <h1>Abaan<br>Jafri</h1>
+        <p>I study computer science at the University of South Carolina, and I build machine learning that holds up when the data is missing, drifting or under attack.</p>
+        <div class="actions">
+          <a class="button" href="#projects">See my projects</a>
+          <a class="text-link" href="assets/Abaan-Jafri-Resume.pdf">Open my resume</a>
+        </div>
+      </div>
+      <div class="surface-panel">
+        <p class="readout"><span data-count>0 measurements</span><span data-score>R² 0.000</span></p>
+        <p class="hint">This surface is a model's guess, and the dark areas are where it isn't sure. Click anywhere on it to take a measurement. Drag to turn it.</p>
+        <div class="controls">
+          <button type="button" data-add>Measure 10 more</button>
+          <button type="button" data-truth aria-pressed="false">Show the real surface</button>
+          <button type="button" data-reset>Start over</button>
+        </div>
       </div>
     </section>
 
-    <!-- Problem Statement Section -->
-    <section id="problem">
-      <h2>
-        <a href="assets/problem-statement/ProblemStatement.pdf" target="_blank">
-          Problem Statement
-        </a>
-      </h2>
+    <section class="research" id="research">
+      <div class="wrap">
+        <div class="research-intro">
+          <h2>How should an AI system decide when to change its mind?</h2>
+          <div class="prose">
+            <p>That question drives my undergraduate research. Sensors that watch for tampering drift for ordinary reasons: rooms warm up and parts age. A model trained once treats all of that as suspicious. A model that never stops learning can be taught, slowly, that an attack is normal.</p>
+            <p>I'm designing a third option, a guarded model that adapts to normal change and refuses to learn from suspicious change. The University of South Carolina funded the work with a $1,500 Undergraduate Research Campus Partner Grant.</p>
+          </div>
+        </div>
 
-      <a href="assets/problem-statement/ProblemStatement.pdf" target="_blank">
-        <img src="assets/problem-statement/ProblemStatement.png"
-             alt="Problem Statement preview"
-             class="repo-image">
-      </a>
-
-      <p>
-        Many college students struggle with staying organized, tracking deadlines, and managing academic
-        responsibilities effectively. With multiple classes, assignments, exams, work schedules, and personal
-        commitments, it becomes easy to lose track of what is due and when.
-      </p>
-
-      <div class="links-row">
-        <a class="btn" href="assets/problem-statement/ProblemStatement.pdf" target="_blank">View Problem Statement (PDF)</a>
-        <a class="btn btn-ghost" href="assets/problem-statement/ProblemStatement.pdf" download>Download Problem Statement</a>
+        <div class="guard">
+          <div class="guard-controls">
+            <h3>Try to get an attack past the guard</h3>
+            <div class="scenarios" role="group" aria-label="What happens to the sensor">
+              <button type="button" data-scenario="warm" aria-pressed="false">The room warms up</button>
+              <button type="button" data-scenario="sudden" aria-pressed="false">A sudden attack</button>
+              <button type="button" data-scenario="slow" aria-pressed="true">A slow, patient attack</button>
+            </div>
+            <label class="slider">
+              <span>Guard tolerance <output>1.6</output></span>
+              <input type="range" min="0.4" max="4" step="0.1" value="1.6">
+              <small><span>Strict</span><span>Lenient</span></small>
+            </label>
+          </div>
+          <div class="lanes">
+            <article data-model="fixed">
+              <h4>Trained once</h4>
+              <svg viewBox="0 0 600 120" preserveAspectRatio="none" role="img"><path class="band"/><path class="signal"/><path class="alarms"/></svg>
+              <p class="verdict"></p>
+            </article>
+            <article data-model="open">
+              <h4>Always learning</h4>
+              <svg viewBox="0 0 600 120" preserveAspectRatio="none" role="img"><path class="band"/><path class="signal"/><path class="alarms"/></svg>
+              <p class="verdict"></p>
+            </article>
+            <article data-model="guarded">
+              <h4>Guarded</h4>
+              <svg viewBox="0 0 600 120" preserveAspectRatio="none" role="img"><path class="band"/><path class="signal"/><path class="alarms"/></svg>
+              <p class="verdict"></p>
+            </article>
+          </div>
+          <p class="key"><span class="k-signal">Sensor reading</span><span class="k-band">What the model thinks is normal</span><span class="k-alarm">Alarm</span></p>
+          <p class="note">A simplified simulation of the idea, not results from the study. The real guard design combines three drift tests (Kolmogorov–Smirnov, ADWIN and Page-Hinkley) on thermal, optical and timing data.</p>
+        </div>
       </div>
     </section>
 
-    <!-- Skills Section -->
-    <section id="skills">
-      <h2>Skills</h2>
-      <ul>
-        <li>Basic Java Programming</li>
-        <li>Mac Suite (Pages, Numbers, Keynote)</li>
-        <li>Microsoft Office (Word, Excel, PowerPoint)</li>
-        <li>HTML, CSS, and Web Design</li>
-        <li>Cybersecurity Fundamentals</li>
-      </ul>
-    </section>
+    <section class="projects" id="projects">
+      <div class="wrap">
+        <h2>Projects</h2>
 
-    <!-- Affinity Diagram Section -->
-    <section id="affinity">
-      <h2>
-        <a href="assets/affinity/AffinityDiagram.pdf" target="_blank">
-          Affinity Diagram
-        </a>
-      </h2>
+        <article class="project" id="vibration">
+          <div class="project-text">
+            <h3>Vibration data reconstruction</h3>
+            <p class="when">First of 12 teams, Asset Hackathon, April 2026</p>
+            <p>Our team of four rebuilt missing values in 3D vibration heatmaps using Gaussian process regression. The model reached R² = 0.996 with only 40% of the data, and stayed above 0.98 at all three difficulty levels.</p>
+            <p>Drag the slider to try the same method on a made-up plate.</p>
+            <p class="stack">Python, Gaussian process regression</p>
+          </div>
+          <div class="heatmap">
+            <figure><canvas role="img" aria-label="Heatmap with missing cells"></canvas><figcaption>What the model gets</figcaption></figure>
+            <figure><canvas role="img" aria-label="Heatmap rebuilt by the model"></canvas><figcaption>What it rebuilds</figcaption></figure>
+            <label class="slider">
+              <span>Data available <b data-pct>40%</b></span>
+              <input type="range" min="2" max="60" value="40">
+            </label>
+            <p class="score">R² on the missing cells <b data-r2></b></p>
+          </div>
+        </article>
 
-      <a href="assets/affinity/AffinityDiagram.pdf" target="_blank">
-        <img src="assets/affinity/AffinityDiagram.png"
-             alt="Affinity Diagram preview"
-             class="repo-image">
-      </a>
+        <article class="project" id="lifeline">
+          <div class="project-text">
+            <h3>Lifeline Link</h3>
+            <p class="when">Hurricane relief app, August 2026 to present</p>
+            <p>A Java app that matches hurricane victims to shelters and routes their requests to volunteers, built by a four-person Scrum team.</p>
+            <ul>
+              <li>I built user management: sign-up, sign-in, profile edits and marking yourself safe.</li>
+              <li>I fixed the data layer so shelter occupants, pets and contacts are saved.</li>
+              <li>I wrote 222 JUnit tests across five suites.</li>
+              <li>I built four volunteer screens in JavaFX. Their prototype designs are shown here.</li>
+            </ul>
+            <p class="stack">Java, JavaFX, JUnit, JSON, Git</p>
+            <p class="links"><a href="https://youtu.be/MDycfZbxTks">Watch the app demo</a><a href="https://youtu.be/IHKQ3QOQjfw">Watch the backend demo</a><a href="https://github.com/ajafri928/Hurricane-Relief-System">View the code</a></p>
+          </div>
+          <div class="phones" tabindex="0" role="group" aria-label="Lifeline Link prototype screens, scrolls sideways">
+            <figure><img src="assets/lifeline-active-task.webp" alt="Active task screen with a route map and a checklist of items to bring" loading="lazy" width="520" height="1125"><figcaption>Active task</figcaption></figure>
+            <figure><img src="assets/lifeline-delivery.webp" alt="Confirm delivery screen with a list of delivered items" loading="lazy" width="520" height="1125"><figcaption>Delivery</figcaption></figure>
+            <figure><img src="assets/lifeline-tracker.webp" alt="Hurricane tracker with wind speed, storm path and evacuation notice" loading="lazy" width="520" height="1125"><figcaption>Hurricane tracker</figcaption></figure>
+            <figure><img src="assets/lifeline-profile.webp" alt="Volunteer profile with skills and hours volunteered" loading="lazy" width="520" height="1125"><figcaption>Volunteer profile</figcaption></figure>
+          </div>
+        </article>
 
-      <p>
-        Below is my Affinity Diagram. It organizes ideas and potential solutions based on my problem statement.
-      </p>
+        <article class="project" id="trainer">
+          <div class="project-text">
+            <h3>AI sales role-play trainer</h3>
+            <p class="when">GAMA student team, August 2026 to present</p>
+            <p>Marketing students practice consultative selling out loud against an AI buyer, and instructors see how each conversation went. I'm building the instructor-facing frontend.</p>
+            <p class="stack">Next.js, React, TypeScript, FastAPI, Supabase, Gemini, Vitest</p>
+          </div>
+          <ol class="flow">
+            <li><h4>Set the scene</h4><p>An instructor writes a scenario and invites the class roster. I built the authoring and invites.</p></li>
+            <li><h4>Have the conversation</h4><p>A student talks in the browser and a Gemini-powered buyer answers. I built the voice client and private practice.</p></li>
+            <li><h4>See the evidence</h4><p>The instructor gets rubric scores backed by transcript quotes and audio. I built the results pages.</p></li>
+          </ol>
+        </article>
 
-      <div class="links-row">
-        <a class="btn" href="assets/affinity/AffinityDiagram.pdf" target="_blank">View Affinity Diagram (PDF)</a>
-        <a class="btn btn-ghost" href="assets/affinity/AffinityDiagram.pdf" download>Download Affinity Diagram</a>
+        <article class="project" id="mama-henrys">
+          <div class="project-text">
+            <h3>Mama Henry's</h3>
+            <p class="when">Restaurant website concept, November 2026</p>
+            <p>A website designed for a Southern restaurant in West Columbia, with live open and closed hours, a searchable menu, an ice cream board, catering requests and porch cats.</p>
+            <p>It has no framework and no build step. Staff can edit the menu from an admin page.</p>
+            <p class="stack">HTML, CSS, JavaScript</p>
+          </div>
+          <figure class="browser">
+            <div class="browser-view" tabindex="0" role="group" aria-label="Full page screenshot, scrolls vertically">
+              <img src="assets/mama-henrys.webp" alt="The Mama Henry's homepage, with a porch scene, menu cards, ice cream chalkboard and photos of the restaurant's cats" loading="lazy" width="1000" height="6347">
+            </div>
+            <figcaption>Scroll inside the frame to see the whole page</figcaption>
+          </figure>
+        </article>
+
+        <article class="project compact" id="obstacle-rush">
+          <div class="project-text">
+            <h3>Obstacle Rush</h3>
+            <p class="when">3D game, December 2025</p>
+          </div>
+          <div>
+            <p>A physics-based obstacle game in Unity, with enemy AI, collision detection, scene management, win and lose logic and a live interface.</p>
+            <p class="stack">Unity, C#</p>
+          </div>
+        </article>
       </div>
     </section>
 
-    <!-- Sketches Section -->
-    <section id="sketches">
-      <h2>
-        <a href="assets/sketches/Sketches.pdf" target="_blank">
-          Project Management 4 — Sketches
-        </a>
-      </h2>
+    <section class="about" id="about">
+      <div class="wrap">
+        <div class="about-top">
+          <img src="assets/abaan.webp" alt="Abaan Jafri smiling, in a navy suit and striped tie" width="994" height="1000" loading="lazy">
+          <div>
+            <h2>About me</h2>
+            <div class="prose">
+              <p>My father introduced me to computers when I was young. That curiosity turned into a computer science major, minors in cybersecurity operations and mathematics, and a focus on the place where AI and security meet.</p>
+              <p>I'm secretary of GAMA, the university's first AI and machine learning student organization, where I help plan weekly meetings that teach AI to every major and organize members into project teams.</p>
+              <p>I also captained my high school's varsity soccer team, help prepare meals for people experiencing homelessness in Columbia, and speak English, Urdu and Hindi.</p>
+            </div>
+          </div>
+        </div>
 
-      <a href="assets/sketches/Sketches.pdf" target="_blank">
-        <img src="assets/sketches/Sketches.png"
-             alt="Sketches preview"
-             class="repo-image">
-      </a>
+        <div class="skills">
+          <h3>Skills</h3>
+          <p>Choose one to see where I've used it.</p>
+          <div class="skill-list">
+            <button type="button" data-used="research vibration">Python</button>
+            <button type="button" data-used="lifeline">Java</button>
+            <button type="button" data-used="trainer">TypeScript</button>
+            <button type="button" data-used="mama">JavaScript</button>
+            <button type="button" data-used="mama lifeline">HTML and CSS</button>
+            <button type="button" data-used="rush">C#</button>
+            <button type="button" data-used="trainer">React</button>
+            <button type="button" data-used="trainer">Next.js</button>
+            <button type="button" data-used="trainer">FastAPI</button>
+            <button type="button" data-used="trainer">Supabase</button>
+            <button type="button" data-used="research">scikit-learn</button>
+            <button type="button" data-used="lifeline">JavaFX</button>
+            <button type="button" data-used="lifeline">JUnit</button>
+            <button type="button" data-used="trainer">Vitest</button>
+            <button type="button" data-used="rush">Unity</button>
+            <button type="button" data-used="cert">AWS</button>
+          </div>
+          <p class="skill-answer" aria-live="polite"></p>
+          <p class="also">I also work with C++, SQL, Tailwind CSS, Linux and Git.</p>
+        </div>
 
-      <p>Below is the full PDF containing all sketches created for the project.</p>
+        <div class="history">
+          <h3>Experience</h3>
+          <div class="rows">
+            <details open>
+              <summary><span>Undergraduate research assistant</span><span>University of South Carolina</span><time>Aug 2026 to present</time></summary>
+              <ul>
+                <li>Won a $1,500 grant to build guarded adaptive AI that tells normal equipment drift from cyberattacks.</li>
+                <li>Designing a statistical guard from three drift tests to block low-and-slow data poisoning.</li>
+                <li>Benchmarking static, unguarded and guarded models by F1 score and false-alarm rate.</li>
+              </ul>
+            </details>
+            <details>
+              <summary><span>Secretary</span><span>Gamecock AI &amp; Machine Learning Association</span><time>Aug 2026 to present</time></summary>
+              <p>I run the executive board's Trello workflow, help plan weekly meetings and organize members into hands-on AI project teams.</p>
+            </details>
+            <details>
+              <summary><span>Member</span><span>Theta Tau Professional Engineering Fraternity</span><time>Apr 2026 to present</time></summary>
+              <p>Technical workshops, resume critiques, mock interviews, chapter service and networking with alumni.</p>
+            </details>
+            <details>
+              <summary><span>Customer associate</span><span>Walgreens</span><time>Sept 2024 to present</time></summary>
+              <p>I work the register, restock and help customers, part-time through the school year alongside a full course load.</p>
+            </details>
+            <details>
+              <summary><span>Chapter president</span><span>Business Professionals of America</span><time>Oct 2024 to May 2025</time></summary>
+              <p>First in the state in podcast production and in digital media production, second in web site design, and a two-time nationals qualifier.</p>
+            </details>
+            <details>
+              <summary><span>President</span><span>Mu Alpha Theta, math honor society</span><time>Nov 2024 to May 2025</time></summary>
+              <p>Led my high school's chapter.</p>
+            </details>
+          </div>
+        </div>
 
-      <div class="links-row">
-        <a class="btn" href="assets/sketches/Sketches.pdf" target="_blank">View Sketches (PDF)</a>
-        <a class="btn btn-ghost" href="assets/sketches/Sketches.pdf" download>Download Sketches</a>
+        <div class="credentials" id="credentials">
+          <div>
+            <h3>Education</h3>
+            <p><strong>University of South Carolina</strong><br>B.S. in Computer Science, GPA 3.82<br>Expected May 2029</p>
+            <p>Software engineering, data structures and algorithms, computer architecture, discrete structures</p>
+          </div>
+          <div>
+            <h3>Certifications</h3>
+            <ul><li>AWS Cloud Practitioner</li><li>Python Scripting, Duke</li><li>Claude Code in Action, Anthropic</li><li>CompTIA Security+, in progress</li></ul>
+          </div>
+          <div>
+            <h3>Awards</h3>
+            <ul><li>President's Honors List</li><li>Capstone Scholar</li><li>Palmetto Fellow</li><li>Presidential Scholar</li><li>Dean Scholar</li><li>Trustees Award, twice</li></ul>
+          </div>
+        </div>
       </div>
     </section>
-
-    <!-- Code Repositories Section -->
-    <section id="repos">
-      <h2>Code Repositories</h2>
-      <p>Below are several Java programming assignments I completed as part of my coursework.</p>
-
-      <ul>
-        <li class="repo">
-          <img src="github-logo.png" class="repo-img" alt="GitHub Logo">
-          <a href="https://github.com/ajafri928/Homework1-IntroProgram" target="_blank">Homework 1 – Intro Program</a>
-        </li>
-
-        <li class="repo">
-          <img src="github-logo.png" class="repo-img" alt="GitHub Logo">
-          <a href="https://github.com/ajafri928/Homework2-IslandGame" target="_blank">Homework 2 – Island Escape Game</a>
-        </li>
-
-        <li class="repo">
-          <img src="github-logo.png" class="repo-img" alt="GitHub Logo">
-          <a href="https://github.com/ajafri928/Homework3-RockPaperScissors" target="_blank">Homework 3 – Rock Paper Scissors Game</a>
-        </li>
-      </ul>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact">
-      <h2>Contact</h2>
-      <p>
-        You can reach me via email at
-        <a href="mailto:ajafri@email.sc.edu">ajafri@email.sc.edu</a>.
-      </p>
-    </section>
-
   </main>
 
-  <footer>
-    <p>© 2025 Abaan Jafri | Built with HTML &amp; CSS</p>
+  <footer class="contact" id="contact">
+    <div class="wrap">
+      <h2>Let's talk</h2>
+      <p>About research, a role, or something you want built.</p>
+      <a class="email" href="mailto:abaanj5@gmail.com">abaanj5@gmail.com</a>
+      <div class="contact-links">
+        <button type="button" data-copy="abaanj5@gmail.com">Copy address</button>
+        <a href="https://www.linkedin.com/in/abaan-jafri">LinkedIn</a>
+        <a href="https://github.com/ajafri928">GitHub</a>
+        <a href="assets/Abaan-Jafri-Resume.pdf">Resume</a>
+      </div>
+    </div>
   </footer>
 
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>
