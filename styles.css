@@ -107,21 +107,16 @@ h1 {
 .socials a { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border: 1px solid var(--line); border-radius: 0.7rem; background: var(--tile); transition: border-color 0.2s, background-color 0.2s; }
 .socials a:hover { border-color: var(--gold); background: var(--raised); }
 .socials img { width: 1.2rem; }
-.surface-panel { position: absolute; bottom: 3.25rem; right: max(var(--gutter), calc((100% - 84rem) / 2 + var(--gutter))); width: min(29rem, 42%); }
-.readout { display: flex; justify-content: space-between; font-weight: 600; font-size: 1.125rem; font-variant-numeric: tabular-nums; }
-.hint { margin-top: 0.4rem; font-size: 0.875rem; line-height: 1.45; color: var(--soft); }
-.controls { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem; }
+.surface-caption { position: absolute; bottom: 3.25rem; left: 50%; right: 3%; text-align: center; font-size: 0.875rem; color: var(--soft); pointer-events: none; }
 
-.controls button, .switch button, .open, [data-copy] {
+.switch button, .open, [data-copy] {
   display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.5rem 0.8rem; border-radius: 0.6rem;
   border: 1px solid var(--line); background: var(--tile); font-size: 0.875rem; font-weight: 500; white-space: nowrap;
   transition: border-color 0.2s, background-color 0.2s, color 0.2s;
 }
-:is(.controls button, .switch button, .open, [data-copy]):hover { border-color: var(--gold); }
-:is(.controls button, .switch button)[aria-pressed=true] { background: var(--gold); border-color: var(--gold); color: var(--bg); }
-.controls button:disabled { opacity: 0.45; cursor: default; }
-.controls button { padding-inline: 0.65rem; font-size: 0.8125rem; }
-.controls .i, .switch .i { width: 1.05em; height: 1.05em; }
+:is(.switch button, .open, [data-copy]):hover { border-color: var(--gold); }
+.switch button[aria-pressed=true] { background: var(--gold); border-color: var(--gold); color: var(--bg); }
+.switch .i { width: 1.05em; height: 1.05em; }
 
 /* Sections and tiles */
 .section { max-width: 84rem; margin-inline: auto; padding: clamp(3.5rem, 7vw, 6rem) var(--gutter) 0; }
@@ -208,7 +203,7 @@ input[type=range] { width: 100%; height: 1.75rem; accent-color: var(--gold); cur
 .narrow { grid-column: span 5; }
 .project-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; }
 .project-foot h3 { font-size: 1.375rem; letter-spacing: -0.02em; line-height: 1.15; }
-.project-foot p, .hint { text-wrap: pretty; }
+.project-foot p { text-wrap: pretty; }
 .project-foot p { margin-top: 0.35rem; color: var(--soft); max-width: 30rem; }
 .open { background: var(--raised); text-decoration: none; }
 .project-foot.stacked { flex-direction: column; align-items: flex-start; }
@@ -330,7 +325,7 @@ dialog .when { color: var(--gold); font-weight: 500; }
   .hero-text p, .roles, .actions { max-width: 32rem; }
   .hero-text p { font-size: 1.0625rem; margin-top: 1.25rem; }
   .hero > canvas { position: relative; order: 2; height: 20rem; }
-  .surface-panel { position: static; order: 3; width: auto; padding-inline: var(--gutter); }
+  .surface-caption { position: static; order: 3; }
   .research-intro, .guard-controls, .lanes { grid-template-columns: 1fr; }
   .guard-controls { gap: 1.25rem; }
   .guard-controls h3 { margin-bottom: 0; }

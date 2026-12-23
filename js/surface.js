@@ -1,83 +1,33 @@
-// Hero: a 3D surface the visitor helps reconstruct, one measurement at a time.
-import { randomPlate, fit, r2, heat } from './gp.js';
+// Hero: a 3D surface to play with. Drag spins it, a click makes a new one.
+import { randomPlate, heat } from './gp.js';
 
 const N = 38;            // grid cells per side
-const MAX_SAMPLES = 80;
-const INTRO = 14;
+const GLOW = 0.62;       // colour strength; below 0.8 keeps the grid lines visible
 
 export function initSurface(root, reducedMotion) {
   const canvas = root.querySelector('canvas');
   const ctx = canvas.getContext('2d');
-  const countEl = root.querySelector('[data-count]');
-  const scoreEl = root.querySelector('[data-score]');
-  const truthBtn = root.querySelector('[data-truth]');
-  const addBtn = root.querySelector('[data-add]');
-
   const points = [];
   for (let j = 0; j <= N; j++) for (let i = 0; i <= N; i++) points.push({ x: i / N, y: j / N });
 
   const size = points.length;
-  let plate, truth, samples, target, targetConf;
+  let truth;
   const shown = new Float32Array(size).fill(0.5);
-  const shownConf = new Float32Array(size);
+  let glow = 0;
   const px = new Float32Array(size), py = new Float32Array(size), pz = new Float32Array(size);
   const quads = [];
   for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) quads.push({ a: j * (N + 1) + i, d: 0 });
 
-  let yaw = 0.7, hover = -1, showTruth = false, visible = true, raf = 0, introTimer = 0;
+  let yaw = 0.7, visible = true, raf = 0;
   let W = 0, H = 0, cx = 0, cy = 0, scale = 0;
   const goal = { cx: 0, cy: 0, scale: 0 };
-  const panel = root.querySelector('.surface-panel');
+  const caption = root.querySelector('.surface-caption');
 
-  function refit() {
-    const out = fit(samples, points, { length: 0.19, confidence: true });
-    target = showTruth ? truth : out.mean;
-    targetConf = showTruth ? new Float32Array(size).fill(1) : out.conf;
-    countEl.textContent = `${samples.length} measurement${samples.length === 1 ? '' : 's'}`;
-    const score = samples.length > 1 ? r2(truth, out.mean) : 0;
-    scoreEl.textContent = `R² ${Math.max(0, score).toFixed(3)}`;
-    addBtn.disabled = samples.length >= MAX_SAMPLES;
-    wake();
-  }
-
-  function measure(index) {
-    if (samples.length >= MAX_SAMPLES || samples.some((s) => s.i === index)) return;
-    samples.push({ i: index, x: points[index].x, y: points[index].y, v: truth[index] });
-  }
-  function measureRandom() {
-    // Best of several candidates, so points spread out rather than clump.
-    let best = 0, bestD = -1;
-    for (let t = 0; t < 8; t++) {
-      const i = Math.floor(Math.random() * size);
-      const d = samples.reduce((m, s) => Math.min(m, Math.hypot(s.x - points[i].x, s.y - points[i].y)), 9);
-      if (d > bestD) { bestD = d; best = i; }
-    }
-    measure(best);
-  }
-
-  function setTruth(on) {
-    showTruth = on;
-    truthBtn.setAttribute('aria-pressed', String(on));
-  }
-
-  function reset() {
-    clearInterval(introTimer);
-    plate = randomPlate();
+  function newShape() {
+    const plate = randomPlate();
     truth = Float32Array.from(points, (p) => plate(p.x, p.y));
-    samples = [];
-    setTruth(false);
     layout();
-    if (reducedMotion) {
-      for (let i = 0; i < INTRO; i++) measureRandom();
-      refit();
-      return;
-    }
-    refit();
-    introTimer = setInterval(() => {
-      measureRandom();
-      refit();
-      if (samples.length >= INTRO) clearInterval(introTimer);
-    }, 170);
+    wake();
   }
 
   function resize() {
@@ -99,18 +49,18 @@ export function initSurface(root, reducedMotion) {
     return [(x * c - y * s) * persp, (ry * 0.6 - z) * persp, ry * 0.758 + z * 0.652];
   }
 
-  // Fit this surface into the free space: below the menu, above the text panel.
   // Right edge of the intro text, so the shape never runs under it
   function textRight() {
     const left = root.getBoundingClientRect().left;
     return Math.max(...[...root.querySelectorAll('.hero-text > p, .roles')].map((el) => el.getBoundingClientRect().right - left));
   }
 
+  // Fit this surface into the free space: right of the text, above the caption.
   function layout(instant = false) {
     if (!W) return;
-    const wide = getComputedStyle(panel).position === 'absolute';
+    const wide = getComputedStyle(caption).position === 'absolute';
     const area = wide
-      ? { l: Math.max(W * 0.41, textRight() + 16), r: W * 0.97, t: 32, b: panel.offsetTop - 28 }
+      ? { l: Math.max(W * 0.41, textRight() + 16), r: W * 0.97, t: 32, b: caption.offsetTop - 16 }
       : { l: W * 0.05, r: W * 0.95, t: 16, b: H - 20 };
     const c = Math.cos(yaw), s = Math.sin(yaw);
     let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
@@ -145,42 +95,20 @@ export function initSurface(root, reducedMotion) {
     for (const { a } of quads) {
       const b = a + 1, c = a + N + 2, d = a + N + 1;
       const v = (shown[a] + shown[b] + shown[c] + shown[d]) / 4;
-      const k = (shownConf[a] + shownConf[c]) / 2;
       const [r, g, bl] = heat(v);
       ctx.beginPath();
       ctx.moveTo(px[a], py[a]); ctx.lineTo(px[b], py[b]);
       ctx.lineTo(px[c], py[c]); ctx.lineTo(px[d], py[d]);
       ctx.closePath();
-      // Opaque underlay hides what is behind; heat shows only where the model is confident.
+      // Opaque underlay hides what is behind
       ctx.fillStyle = '#3a0c18';
       ctx.fill();
-      ctx.fillStyle = `rgba(${r},${g},${bl},${Math.min(1, k * 1.25).toFixed(3)})`;
+      ctx.fillStyle = `rgba(${r},${g},${bl},${Math.min(1, glow * 1.25).toFixed(3)})`;
       ctx.fill();
-      ctx.strokeStyle = `rgba(${r},${g},${bl},${(0.75 - k * 0.3).toFixed(3)})`;
+      ctx.strokeStyle = `rgba(${r},${g},${bl},${(0.75 - glow * 0.3).toFixed(3)})`;
       ctx.lineWidth = 0.7;
       ctx.stroke();
     }
-
-    if (!showTruth) {
-      for (const s of samples) dot(s.i, 3.2, '#fff');
-    }
-    if (hover >= 0) {
-      ctx.beginPath();
-      ctx.arc(px[hover], py[hover], 11, 0, 7);
-      ctx.strokeStyle = '#fff';
-      ctx.lineWidth = 2;
-      ctx.stroke();
-      dot(hover, 3.5, '#fff');
-    }
-  }
-  function dot(i, radius, color) {
-    ctx.beginPath();
-    ctx.arc(px[i], py[i], radius, 0, 7);
-    ctx.fillStyle = color;
-    ctx.fill();
-    ctx.strokeStyle = '#3a0c18';
-    ctx.lineWidth = 1.2;
-    ctx.stroke();
   }
 
   function frame() {
@@ -188,11 +116,12 @@ export function initSurface(root, reducedMotion) {
     let moving = false;
     const ease = reducedMotion ? 1 : 0.13;
     for (let i = 0; i < size; i++) {
-      const dv = target[i] - shown[i], dc = targetConf[i] - shownConf[i];
-      if (Math.abs(dv) > 0.0008 || Math.abs(dc) > 0.004) moving = true;
+      const dv = truth[i] - shown[i];
+      if (Math.abs(dv) > 0.0008) moving = true;
       shown[i] += dv * ease;
-      shownConf[i] += dc * ease;
     }
+    if (GLOW - glow > 0.004) moving = true;
+    glow += (GLOW - glow) * ease * 0.6;
     if (Math.abs(goal.scale - scale) + Math.abs(goal.cx - cx) + Math.abs(goal.cy - cy) > 0.3) moving = true;
     cx += (goal.cx - cx) * ease;
     cy += (goal.cy - cy) * ease;
@@ -204,16 +133,10 @@ export function initSurface(root, reducedMotion) {
     if (!raf && visible && W) raf = requestAnimationFrame(frame);
   }
 
-  function pick(e) {
+  function onShape(e) {
     const r = canvas.getBoundingClientRect();
-    const mx = e.clientX - r.left, my = e.clientY - r.top;
-    let best = -1, bd = 26 * 26;
-    for (let i = 0; i < size; i++) {
-      // Nearer points win ties, so peaks are not picked through.
-      const d = (px[i] - mx) ** 2 + (py[i] - my) ** 2 - pz[i] * 60;
-      if (d < bd) { bd = d; best = i; }
-    }
-    return best;
+    const x = e.clientX - r.left, y = e.clientY - r.top;
+    return x > Math.min(...px) && x < Math.max(...px) && y > Math.min(...py) && y < Math.max(...py);
   }
 
   let drag = null;
@@ -227,35 +150,18 @@ export function initSurface(root, reducedMotion) {
         drag.moved = true;
         canvas.setPointerCapture(e.pointerId);
       }
-      if (drag.moved) { yaw = drag.yaw - dx * 0.006; hover = -1; wake(); }
-      return;
+      if (drag.moved) { yaw = drag.yaw - dx * 0.006; layout(); wake(); }
     }
-    if (e.pointerType === 'touch') return;
-    const h = showTruth ? -1 : pick(e);
-    if (h !== hover) { hover = h; canvas.style.cursor = h >= 0 ? 'crosshair' : 'grab'; wake(); }
   });
   canvas.addEventListener('pointerup', (e) => {
-    if (drag && !drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 8) {
-      const i = pick(e);
-      if (i >= 0) { setTruth(false); measure(i); refit(); }
-    }
+    if (drag && !drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 8 && onShape(e)) newShape();
     drag = null;
   });
   canvas.addEventListener('pointercancel', () => { drag = null; });
-  canvas.addEventListener('pointerleave', () => { hover = -1; wake(); });
-
-  addBtn.addEventListener('click', () => {
-    clearInterval(introTimer);
-    setTruth(false);
-    for (let i = 0; i < 10; i++) measureRandom();
-    refit();
-  });
-  truthBtn.addEventListener('click', () => { setTruth(!showTruth); refit(); });
-  root.querySelector('[data-reset]').addEventListener('click', reset);
 
   new ResizeObserver(resize).observe(canvas);
   // Several changes can arrive at once; only the latest one is current.
   new IntersectionObserver((entries) => { visible = entries.at(-1).isIntersecting; wake(); }).observe(canvas);
-  reset();
+  newShape();
   resize();
 }
