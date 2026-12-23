@@ -18,6 +18,7 @@
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-soccer" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12.0 8.4 15.4 10.9 14.1 14.9 9.9 14.9 8.6 10.9ZM12.0 8.4L12.0 2.0M15.4 10.9L21.5 8.9M14.1 14.9L17.9 20.1M9.9 14.9L6.1 20.1M8.6 10.9L2.5 8.9"/></symbol>
     <symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="M14.4 14.4 9.6 9.6" /> <path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z" /> <path d="m21.5 21.5-1.4-1.4" /> <path d="M3.9 3.9 2.5 2.5" /> <path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z" /></symbol>
     <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3" /></symbol>
     <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /></symbol>
@@ -98,13 +99,9 @@
             <li class="gym"><svg class="i" aria-hidden="true"><use href="#i-dumbbell"/></svg>Working out</li>
             <li class="music"><svg class="i" aria-hidden="true"><use href="#i-headphones"/></svg>Listening to music<span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></li>
             <li class="friends"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg>Hanging out with friends</li>
+            <li class="soccer"><svg class="i" aria-hidden="true"><use href="#i-soccer"/></svg><div>Playing soccer<p class="soft" id="juggle-score" aria-live="polite">Tap the ball to keep it up</p></div>
+              <button type="button" class="football" aria-label="Kick the ball" aria-describedby="juggle-score"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#fdf1ee"/><g fill="#20070f"><polygon points="50.0,33.0 66.2,44.7 60.0,63.8 40.0,63.8 33.8,44.7"/><polygon points="50.0,17.0 61.4,12.7 62.7,2.7 37.3,2.7 38.6,12.7"/><polygon points="81.4,39.8 89.0,49.3 98.9,47.4 91.1,23.3 81.9,27.6"/><polygon points="69.4,76.7 62.7,86.9 67.6,95.7 88.1,80.8 81.1,73.5"/><polygon points="30.6,76.7 18.9,73.5 11.9,80.8 32.4,95.7 37.3,86.9"/><polygon points="18.6,39.8 18.1,27.6 8.9,23.3 1.1,47.4 11.0,49.3"/></g><path d="M50.0 33.0L50.0 17.0M66.2 44.7L81.4 39.8M60.0 63.8L69.4 76.7M40.0 63.8L30.6 76.7M33.8 44.7L18.6 39.8M61.4 12.7L81.9 27.6M89.0 49.3L81.1 73.5M62.7 86.9L37.3 86.9M18.9 73.5L11.0 49.3M18.1 27.6L38.6 12.7" stroke="#20070f" stroke-width="3"/></svg></button></li>
           </ul>
-        </div>
-
-        <div class="tile soccer">
-          <h3>Playing soccer</h3>
-          <p class="soft" id="juggle-score" aria-live="polite">Tap the ball to keep it up</p>
-          <button type="button" class="football" aria-label="Kick the ball" aria-describedby="juggle-score"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#fdf1ee"/><g fill="#20070f"><polygon points="50.0,33.0 66.2,44.7 60.0,63.8 40.0,63.8 33.8,44.7"/><polygon points="50.0,17.0 61.4,12.7 62.7,2.7 37.3,2.7 38.6,12.7"/><polygon points="81.4,39.8 89.0,49.3 98.9,47.4 91.1,23.3 81.9,27.6"/><polygon points="69.4,76.7 62.7,86.9 67.6,95.7 88.1,80.8 81.1,73.5"/><polygon points="30.6,76.7 18.9,73.5 11.9,80.8 32.4,95.7 37.3,86.9"/><polygon points="18.6,39.8 18.1,27.6 8.9,23.3 1.1,47.4 11.0,49.3"/></g><path d="M50.0 33.0L50.0 17.0M66.2 44.7L81.4 39.8M60.0 63.8L69.4 76.7M40.0 63.8L30.6 76.7M33.8 44.7L18.6 39.8M61.4 12.7L81.9 27.6M89.0 49.3L81.1 73.5M62.7 86.9L37.3 86.9M18.9 73.5L11.0 49.3M18.1 27.6L38.6 12.7" stroke="#20070f" stroke-width="3"/></svg></button>
         </div>
 
         <div class="tile experience">
