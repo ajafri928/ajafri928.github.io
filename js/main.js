@@ -9,7 +9,7 @@ initHeatmap(document.querySelector('.heatmap'));
 
 /* Header: solid once past the hero, and marks the current section */
 const header = document.querySelector('.site-header');
-new IntersectionObserver(([e]) => header.classList.toggle('solid', !e.isIntersecting), { rootMargin: '-90px 0px 0px' })
+new IntersectionObserver((entries) => header.classList.toggle('solid', !entries.at(-1).isIntersecting), { rootMargin: '-90px 0px 0px' })
   .observe(document.querySelector('.hero'));
 
 const markScrolled = () => header.classList.toggle('scrolled', scrollY > 12);

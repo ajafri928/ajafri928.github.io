@@ -60,7 +60,8 @@ export function initSurface(root, reducedMotion) {
 
   function reset() {
     clearInterval(introTimer);
-    plate = randomPlate();
+    // Keep the front corner raised so it stays clear of the text below it.
+    do plate = randomPlate(); while (plate(1, 1) < 0.45);
     truth = Float32Array.from(points, (p) => plate(p.x, p.y));
     samples = [];
     setTruth(false);
@@ -220,7 +221,8 @@ export function initSurface(root, reducedMotion) {
   root.querySelector('[data-reset]').addEventListener('click', reset);
 
   new ResizeObserver(resize).observe(canvas);
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; wake(); }).observe(canvas);
+  // Several changes can arrive at once; only the latest one is current.
+  new IntersectionObserver((entries) => { visible = entries.at(-1).isIntersecting; wake(); }).observe(canvas);
   reset();
   resize();
 }
