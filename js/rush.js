@@ -94,7 +94,7 @@ export function step(g, dt, ax, ay) {
   else if (g.count === g.pickups.length) g.state = 'won';
 }
 
-function draw(canvas, g) {
+function draw(canvas, g, crop = false) {
   const W = canvas.clientWidth, H = canvas.clientHeight;
   if (!W) return null;
   const dpr = Math.min(2, devicePixelRatio || 1);
@@ -105,7 +105,9 @@ function draw(canvas, g) {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, W, H);
   const tilt = 0.8, lift = 0.42;
-  const s = Math.min(W / (COLS + 0.8), H / (ROWS * tilt + lift + 0.8));
+  const tall = H / (ROWS * tilt + lift + 0.8);
+  // In a tall box, the cover zooms in on the middle of the course instead of leaving gaps
+  const s = crop && H > W * 0.8 ? Math.min(tall, W / 7) : Math.min(W / (COLS + 0.8), tall);
   const ox = (W - COLS * s) / 2, oy = (H - (ROWS * tilt - lift) * s) / 2;
   const X = (x) => ox + x * s, Y = (y, z = 0) => oy + (y * tilt - z) * s;
 
@@ -153,7 +155,7 @@ const KEYS = {
 };
 
 export function initRush(cover, dialog) {
-  const paintCover = () => draw(cover, createGame());
+  const paintCover = () => draw(cover, createGame(), true);
   new ResizeObserver(paintCover).observe(cover);
 
   const canvas = dialog.querySelector('canvas');
