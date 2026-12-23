@@ -32,7 +32,8 @@ export function initFunk(root, reducedMotion) {
       l.el.style.color = COLORS[color];
       l.el.style.fontStretch = `${WIDTHS[width]}%`;
       l.el.style.fontWeight = 500 + Math.round(rand() * 3) * 100;
-      l.turn = (rand() - 0.5) * 15;
+      const edge = l.el === l.el.parentNode.firstChild || l.el === l.el.parentNode.lastChild;
+      l.turn = (rand() - 0.5) * (edge ? 6 : 15);
       l.rise = (rand() - 0.5) * 0.09;
       pose(l);
     }
