@@ -79,15 +79,12 @@ h4 { font-size: 1rem; font-weight: 600; }
 .hero { min-height: min(92svh, 60vw); display: grid; place-items: center; padding: 3rem var(--gutter) 2rem; }
 /* One size drives the whole intro, so the words and buttons grow with the name */
 .hero-text { font-size: clamp(1.0625rem, min(1.55vw, 2.75svh), 2rem); display: flex; flex-direction: column; align-items: center; text-align: center; }
-h1 {
-  font: 400 clamp(5rem, min(12.8vw, 32svh), 14rem)/0.88 Shrikhand, Archivo, serif; letter-spacing: -0.01em; color: var(--gold);
-  text-shadow: 0.005em 0.005em 0 #96142f, 0.010em 0.010em 0 #96142f, 0.015em 0.015em 0 #96142f, 0.020em 0.020em 0 #96142f, 0.025em 0.025em 0 #96142f, 0.030em 0.030em 0 #96142f, 0.035em 0.035em 0 #96142f, 0.040em 0.040em 0 #96142f, 0.045em 0.045em 0 #96142f;
-}
-h1 br { display: none; }
-/* Light and plain, so the name under it reads as the bold part */
-.hey { display: block; margin-bottom: 0.5em; font: 400 clamp(1.6rem, min(3.1vw, 5.5svh), 4rem)/1.1 Archivo, sans-serif; font-stretch: 125%; letter-spacing: -0.03em; color: var(--text); text-shadow: none; }
+/* Greeting and name share one font and size; gold and the raised edge make the name stand out */
+h1 { font: 400 clamp(4.4rem, min(10.2vw, 18.2svh), 12rem)/1 Shrikhand, Archivo, serif; letter-spacing: -0.01em; color: var(--text); text-wrap: nowrap; }
+h1 strong { font-weight: inherit; color: var(--gold); text-shadow: 0.005em 0.005em 0 #96142f, 0.010em 0.010em 0 #96142f, 0.015em 0.015em 0 #96142f, 0.020em 0.020em 0 #96142f, 0.025em 0.025em 0 #96142f, 0.030em 0.030em 0 #96142f, 0.035em 0.035em 0 #96142f, 0.040em 0.040em 0 #96142f, 0.045em 0.045em 0 #96142f; }
+h1 .narrow { display: none; }
 .hero-text p, .roles li { text-wrap: pretty; }
-.hero-text p { margin-top: 1.5em; font-size: 1.2em; line-height: 1.35; text-wrap: balance; }
+.hero-text p { margin-top: 1em; font-size: 1.5em; font-weight: 500; line-height: 1.35; text-wrap: balance; }
 .roles { display: grid; gap: 0.6em; margin-top: 1.4em; font-size: 1.05em; line-height: 1.4; text-align: left; }
 .roles li { display: flex; gap: 0.75em; color: var(--soft); }
 .roles strong { color: var(--text); font-weight: 600; }
@@ -344,8 +341,8 @@ dialog .when { color: var(--gold); font-weight: 500; }
   .rail a { width: auto; min-width: 3.1rem; height: 3.3rem; padding: 0.35rem 0.3rem; align-content: center; gap: 0.15rem; }
   .rail span { position: static; opacity: 1; transform: none; padding: 0; background: none; color: inherit; font-size: 0.6875rem; font-stretch: 100%; }
   .hero { min-height: 0; padding-block: 2.25rem 1rem; }
-  h1 { font-size: clamp(4.6rem, 24vw, 11rem); }
-  h1 br { display: inline; }
+  h1 { font-size: clamp(2.75rem, 15.6vw, 8.5rem); }
+  h1 .narrow { display: inline; }
   .research-head, .lanes, .chart-tools:not([hidden]) { grid-template-columns: 1fr; }
   .chart { height: 7rem; }
   .project { grid-template-columns: 1fr; grid-template-rows: 1fr auto; min-height: 0; }
