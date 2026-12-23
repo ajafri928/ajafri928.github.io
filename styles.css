@@ -107,7 +107,7 @@ h1 {
 .socials a { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border: 1px solid var(--line); border-radius: 0.7rem; background: var(--tile); transition: border-color 0.2s, background-color 0.2s; }
 .socials a:hover { border-color: var(--gold); background: var(--raised); }
 .socials img { width: 1.2rem; }
-.surface-caption { position: absolute; bottom: 3.25rem; left: 50%; right: 3%; text-align: center; font-size: 0.875rem; color: var(--soft); pointer-events: none; }
+.surface-caption { position: absolute; left: 50%; right: 3%; text-align: center; font-size: 0.875rem; color: var(--soft); pointer-events: none; }
 
 .switch button, .open, [data-copy] {
   display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.5rem 0.8rem; border-radius: 0.6rem;

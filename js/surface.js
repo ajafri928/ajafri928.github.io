@@ -3,6 +3,7 @@ import { randomPlate, heat } from './gp.js';
 
 const N = 38;            // grid cells per side
 const GLOW = 0.62;       // colour strength; below 0.8 keeps the grid lines visible
+const GAP = 24;          // space between the shape and its caption
 
 export function initSurface(root, reducedMotion) {
   const canvas = root.querySelector('canvas');
@@ -13,7 +14,7 @@ export function initSurface(root, reducedMotion) {
   const size = points.length;
   let truth;
   const shown = new Float32Array(size).fill(0.5);
-  let glow = 0;
+  let glow = 0, floor = 0;
   const px = new Float32Array(size), py = new Float32Array(size), pz = new Float32Array(size);
   const quads = [];
   for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) quads.push({ a: j * (N + 1) + i, d: 0 });
@@ -55,12 +56,13 @@ export function initSurface(root, reducedMotion) {
     return Math.max(...[...root.querySelectorAll('.hero-text > p, .roles')].map((el) => el.getBoundingClientRect().right - left));
   }
 
-  // Fit this surface into the free space: right of the text, above the caption.
+  // Fit this surface into the free space, right of the text. It always rests just above the
+  // caption, which is only moved on resize so it stays still while the shape spins.
   function layout(instant = false) {
     if (!W) return;
     const wide = getComputedStyle(caption).position === 'absolute';
     const area = wide
-      ? { l: Math.max(W * 0.41, textRight() + 16), r: W * 0.97, t: 32, b: caption.offsetTop - 16 }
+      ? { l: Math.max(W * 0.41, textRight() + 16), r: W * 0.97, t: 32, b: H - 88 }
       : { l: W * 0.05, r: W * 0.95, t: 16, b: H - 20 };
     const c = Math.cos(yaw), s = Math.sin(yaw);
     let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
@@ -69,9 +71,15 @@ export function initSurface(root, reducedMotion) {
       x0 = Math.min(x0, x); x1 = Math.max(x1, x);
       y0 = Math.min(y0, y); y1 = Math.max(y1, y);
     }
-    goal.scale = Math.min((area.r - area.l) / (x1 - x0), (area.b - area.t) / (y1 - y0)) * 0.94;
+    const fitTo = (bottom) => Math.min((area.r - area.l) / (x1 - x0), (bottom - area.t) / (y1 - y0)) * 0.94;
+    if (instant) {
+      const height = (y1 - y0) * fitTo(area.b);
+      floor = wide ? (area.t + area.b + height) / 2 : area.b;
+      caption.style.top = wide ? `${floor + GAP}px` : '';
+    }
+    goal.scale = fitTo(floor);
     goal.cx = (area.l + area.r) / 2 - ((x0 + x1) / 2) * goal.scale;
-    goal.cy = (area.t + area.b) / 2 - ((y0 + y1) / 2) * goal.scale;
+    goal.cy = floor - y1 * goal.scale;
     if (instant) ({ cx, cy, scale } = goal);
   }
 
