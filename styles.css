@@ -199,7 +199,9 @@ input[type=range] { width: 100%; height: 1.75rem; accent-color: var(--gold); cur
 .project-foot h3 { font-size: 1.375rem; letter-spacing: -0.02em; line-height: 1.15; }
 .project-foot p, .hint { text-wrap: pretty; }
 .project-foot p { margin-top: 0.35rem; color: var(--soft); max-width: 30rem; }
-.open { background: var(--raised); }
+.open { background: var(--raised); text-decoration: none; }
+.project-foot.stacked { flex-direction: column; align-items: flex-start; }
+.card-links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .open .i { width: 0.95em; height: 0.95em; }
 .heatmap { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 .heatmap canvas { width: 100%; aspect-ratio: 1.12; image-rendering: pixelated; border-radius: 0.7rem;
@@ -331,6 +333,8 @@ dialog .when { color: var(--gold); font-weight: 500; }
   .logos { grid-template-columns: repeat(3, 1fr); }
   .logos button { font-size: 0.8125rem; }
   .project-foot { flex-direction: column; align-items: flex-start; }
+  .card-links { gap: 0.4rem; }
+  .card-links .open { padding-inline: 0.6rem; gap: 0.35rem; }
   .experience ul { grid-template-columns: 1fr; }
   .contact > .email { flex-wrap: wrap; }
   .email a { font-size: clamp(1.1rem, 5.2vw, 1.6rem); }
