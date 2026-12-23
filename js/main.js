@@ -1,5 +1,6 @@
 import { initSurface } from './surface.js';
 import { initGuard, initHeatmap } from './demos.js';
+import { initJuggle } from './juggle.js';
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -30,14 +31,7 @@ addEventListener('pointermove', (e) => {
   tile.style.setProperty('--my', `${e.clientY - r.top}px`);
 }, { passive: true });
 
-/* Languages */
-const greeting = $('.greeting');
-const helloButtons = $$('[data-hello]');
-helloButtons.forEach((b) => b.addEventListener('click', () => {
-  helloButtons.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
-  greeting.textContent = b.dataset.hello;
-  greeting.lang = b.dataset.lang;
-}));
+initJuggle($('.soccer'));
 
 /* Voice bars in the trainer tile */
 $$('.bars').forEach((bars, row) => {
