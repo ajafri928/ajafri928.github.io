@@ -24,6 +24,8 @@
     <symbol id="i-chart-line" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="m19 9-5 5-4-4-3 3" /></symbol>
     <symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="m9 12 2 2 4-4" /></symbol>
     <symbol id="i-circle-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="m15 9-6 6" /> <path d="m9 9 6 6" /></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol>
     <symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="M14.4 14.4 9.6 9.6" /> <path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z" /> <path d="m21.5 21.5-1.4-1.4" /> <path d="M3.9 3.9 2.5 2.5" /> <path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z" /></symbol>
     <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3" /></symbol>
     <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /></symbol>
@@ -152,51 +154,63 @@
 
     <section class="section" id="projects">
       <h2>Projects</h2>
-      <p class="intro">Things I've built, on my own and with teams.</p>
-      <div class="bento">
-        <article class="tile project wide" id="vibration">
+      <p class="intro">Click through four things I've built, on my own and with teams.</p>
+      <div class="tabs" role="tablist" aria-label="Projects">
+        <button type="button" role="tab" id="tab-vibration" aria-controls="vibration" aria-selected="true"><svg class="i" aria-hidden="true"><use href="#i-activity"/></svg><span>Sensor Repair AI</span></button>
+        <button type="button" role="tab" id="tab-lifeline" aria-controls="lifeline" aria-selected="false"><svg class="i" aria-hidden="true"><use href="#i-life-buoy"/></svg><span>Lifeline Link</span></button>
+        <button type="button" role="tab" id="tab-trainer" aria-controls="trainer" aria-selected="false"><svg class="i" aria-hidden="true"><use href="#i-mic"/></svg><span>AI sales trainer</span></button>
+        <button type="button" role="tab" id="tab-obstacle-rush" aria-controls="obstacle-rush" aria-selected="false"><svg class="i" aria-hidden="true"><use href="#i-gamepad-2"/></svg><span>Obstacle Rush</span></button>
+      </div>
+      <div class="deck">
+        <article class="tile project" id="vibration" role="tabpanel" aria-labelledby="tab-vibration">
           <div class="heatmap">
             <figure><canvas role="img" aria-label="Heatmap with missing cells"></canvas><figcaption>What the AI sees</figcaption></figure>
             <figure><canvas role="img" aria-label="Heatmap rebuilt by the model"></canvas><figcaption>What it fills in</figcaption></figure>
             <label class="slider"><span>Data it gets <b data-pct>40%</b></span><input type="range" min="2" max="60" value="40"></label>
             <p class="score"><span>How close it got <small data-r2></small></span><b data-close></b></p>
           </div>
-          <div class="project-foot">
-            <div><h3>Filling in missing sensor data</h3><p>My team won first place out of 12 at the Asset Hackathon. Drag the slider to hide data and watch the AI fill it in.</p></div>
-            <button type="button" class="open" data-open="d-vibration">Details<svg class="i" aria-hidden="true"><use href="#i-maximize-2"/></svg></button>
+          <div class="project-text">
+            <h3>Sensor Repair AI</h3>
+            <p>An AI that fills in missing sensor readings. It won my team first place out of 12 at the Asset Hackathon. Drag the slider to hide data and watch it work.</p>
+            <ul class="tags"><li>Python</li><li>Machine learning</li></ul>
+            <div class="project-links"><button type="button" class="button" data-open="d-vibration">See our results</button></div>
           </div>
         </article>
-
-        <article class="tile project narrow" id="lifeline">
+        <article class="tile project" id="lifeline" role="tabpanel" aria-labelledby="tab-lifeline">
           <div class="phones-crop" aria-hidden="true"><img src="assets/lifeline-active-task.webp" alt="" width="520" height="1126"><img src="assets/lifeline-tracker.webp" alt="" width="520" height="1126"></div>
-          <div class="project-foot stacked">
-            <div><h3>Lifeline Link</h3><p>An app that matches hurricane victims with shelters and volunteers. I built sign-up and profiles, and wrote 222 tests.</p></div>
-            <div class="card-links">
-              <a class="open" href="https://youtu.be/MDycfZbxTks" aria-label="Demo of Lifeline Link"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>Demo</a>
-              <a class="open" href="https://github.com/ajafri928/Hurricane-Relief-System" aria-label="Code for Lifeline Link"><svg class="i" aria-hidden="true"><use href="#i-code"/></svg>Code</a>
-              <button type="button" class="open" data-open="d-lifeline">Details<svg class="i" aria-hidden="true"><use href="#i-maximize-2"/></svg></button>
-            </div>
+          <div class="project-text">
+            <h3>Lifeline Link</h3>
+            <p>An app that matches hurricane victims with shelters and volunteers. I built sign-up and profiles, and wrote 222 tests.</p>
+            <ul class="tags"><li>Java</li><li>JavaFX</li><li>JUnit</li></ul>
+            <div class="project-links"><button type="button" class="button" data-open="d-lifeline">See the app</button><a class="button quiet" href="https://youtu.be/MDycfZbxTks" aria-label="Demo of Lifeline Link"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>Demo</a><a class="button quiet" href="https://github.com/ajafri928/Hurricane-Relief-System" aria-label="Code for Lifeline Link"><svg class="i" aria-hidden="true"><use href="#i-code"/></svg>Code</a></div>
           </div>
         </article>
-
-        <article class="tile project wide" id="trainer">
+        <article class="tile project" id="trainer" role="tabpanel" aria-labelledby="tab-trainer">
           <div class="voice" aria-hidden="true">
             <div class="line you"><svg class="i" aria-hidden="true"><use href="#i-mic"/></svg><span class="bars"></span></div>
             <div class="line ai"><img src="assets/logos/gemini.svg" alt="" class="mono"><span class="bars"></span></div>
           </div>
-          <div class="project-foot">
-            <div><h3>AI sales role-play trainer</h3><p>Students practice a sales pitch out loud, and an AI plays the customer. I'm building the screens instructors use.</p></div>
-            <button type="button" class="open" data-open="d-trainer">Details<svg class="i" aria-hidden="true"><use href="#i-maximize-2"/></svg></button>
+          <div class="project-text">
+            <h3>AI sales trainer</h3>
+            <p>Students practice a sales pitch out loud, and an AI plays the customer. I'm building the screens instructors use.</p>
+            <ul class="tags"><li>React</li><li>TypeScript</li><li>Gemini</li></ul>
+            <div class="project-links"><button type="button" class="button" data-open="d-trainer">See how it works</button></div>
           </div>
         </article>
-
-        <article class="tile project narrow" id="obstacle-rush">
-          <canvas class="course" aria-hidden="true"></canvas>
-          <div class="project-foot">
-            <div><h3>Obstacle Rush</h3><p>A 3D game I built in Unity. Grab all 12 pickups before the enemy catches you.</p></div>
-            <button type="button" class="open" data-open="d-rush">Play<svg class="i" aria-hidden="true"><use href="#i-play"/></svg></button>
+        <article class="tile project" id="obstacle-rush" role="tabpanel" aria-labelledby="tab-obstacle-rush">
+          <div class="course-box"><canvas class="course" aria-hidden="true"></canvas></div>
+          <div class="project-text">
+            <h3>Obstacle Rush</h3>
+            <p>A 3D game I built in Unity. Grab all 12 pickups before the enemy catches you.</p>
+            <ul class="tags"><li>Unity</li><li>C#</li></ul>
+            <div class="project-links"><button type="button" class="button" data-open="d-rush"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>Play it here</button></div>
           </div>
         </article>
+      </div>
+      <div class="deck-nav">
+        <button type="button" class="open" data-prev><svg class="i" aria-hidden="true"><use href="#i-arrow-left"/></svg>Back</button>
+        <p data-count aria-live="polite">1 of 4</p>
+        <button type="button" class="open" data-next><span>Next<span class="name">: Lifeline Link</span></span><svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
       </div>
     </section>
 
@@ -207,7 +221,7 @@
       <div class="skillmap">
         <div class="places" role="group" aria-label="Projects">
           <button type="button" data-place="research"><svg class="i" aria-hidden="true"><use href="#i-shield-check"/></svg><span>AI security research</span></button>
-          <button type="button" data-place="vibration"><svg class="i" aria-hidden="true"><use href="#i-activity"/></svg><span>Missing sensor data</span></button>
+          <button type="button" data-place="vibration"><svg class="i" aria-hidden="true"><use href="#i-activity"/></svg><span>Sensor Repair AI</span></button>
           <button type="button" data-place="lifeline"><svg class="i" aria-hidden="true"><use href="#i-life-buoy"/></svg><span>Lifeline Link</span></button>
           <button type="button" data-place="trainer"><svg class="i" aria-hidden="true"><use href="#i-mic"/></svg><span>AI sales trainer</span></button>
           <button type="button" data-place="rush"><svg class="i" aria-hidden="true"><use href="#i-gamepad-2"/></svg><span>Obstacle Rush</span></button>
@@ -244,7 +258,7 @@
   </main>
 
   <dialog id="d-vibration" aria-labelledby="t-vibration">
-    <header class="d-head"><h2 id="t-vibration">Filling in missing sensor data</h2><button type="button" class="close" aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></header>
+    <header class="d-head"><h2 id="t-vibration">Sensor Repair AI</h2><button type="button" class="close" aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></header>
     <div class="d-body">
     <p class="when">Asset Hackathon, April 2026</p>
     <dl class="facts"><div><dt>Place</dt><dd>1st of 12</dd></div><div><dt>R² with 40% of the data</dt><dd>0.996</dd></div><div><dt>Team</dt><dd>4 people</dd></div></dl>

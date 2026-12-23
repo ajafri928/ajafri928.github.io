@@ -46,6 +46,50 @@ $$('.bars').forEach((bars, row) => {
   }
 });
 
+/* Projects: one at a time, by tab, button, arrow key or swipe */
+{
+  const deck = $('.deck');
+  const slides = [...deck.children];
+  const tabs = $$('.tabs [role=tab]');
+  const left = (i) => slides[i].offsetLeft - slides[0].offsetLeft;
+  let at = 0, settle = 0;
+  function mark(i) {
+    at = i;
+    slides.forEach((s, n) => { s.inert = n !== i; });
+    tabs.forEach((t, n) => { t.setAttribute('aria-selected', String(n === i)); t.tabIndex = n === i ? 0 : -1; });
+    $('[data-count]').textContent = `${i + 1} of ${slides.length}`;
+    $('[data-next] .name').textContent = `: ${tabs[(i + 1) % tabs.length].textContent.trim()}`;
+    $('[data-prev]').disabled = i === 0;
+  }
+  function go(i) {
+    const from = at;
+    mark((i + slides.length) % slides.length);
+    // A long jump starts from the neighbour, so every move is one slide
+    if (Math.abs(at - from) > 1) deck.scrollTo({ left: left(at - Math.sign(at - from)), behavior: 'instant' });
+    deck.scrollTo({ left: left(at), behavior: reducedMotion ? 'instant' : 'smooth' });
+  }
+  tabs.forEach((t, i) => t.addEventListener('click', () => go(i)));
+  $('.tabs').addEventListener('keydown', (e) => {
+    const move = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!move) return;
+    e.preventDefault();
+    go(at + move);
+    tabs[at].focus({ preventScroll: true });
+  });
+  $('[data-next]').addEventListener('click', () => go(at + 1));
+  $('[data-prev]').addEventListener('click', () => go(at - 1));
+  // After a swipe, catch up once the cards stop moving
+  deck.addEventListener('scroll', () => {
+    clearTimeout(settle);
+    settle = setTimeout(() => {
+      const i = Math.round(deck.scrollLeft / left(1));
+      if (i !== at) mark(i);
+    }, 120);
+  }, { passive: true });
+  new ResizeObserver(() => deck.scrollTo({ left: left(at), behavior: 'instant' })).observe(deck);
+  mark(0);
+}
+
 /* Project details */
 $$('[data-open]').forEach((b) => b.addEventListener('click', () => {
   const dialog = document.getElementById(b.dataset.open);
