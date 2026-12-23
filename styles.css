@@ -254,7 +254,7 @@ figcaption { margin-top: 0.45rem; font-size: 0.875rem; color: var(--soft); }
 .places { display: grid; gap: 0.5rem; align-content: stretch; }
 .places button, .logos button {
   display: flex; align-items: center; gap: 0.75rem; border: 1px solid var(--line); border-radius: 0.9rem; background: var(--tile);
-  font-weight: 500; transition: background-color 0.2s, border-color 0.2s, opacity 0.2s, color 0.2s;
+  font-weight: 650; transition: background-color 0.2s, border-color 0.2s, opacity 0.2s, color 0.2s;
 }
 .places button { padding: 0.75rem 1rem; text-align: left; }
 .places .i { color: var(--text); }
@@ -262,9 +262,8 @@ figcaption { margin-top: 0.45rem; font-size: 0.875rem; color: var(--soft); }
 .logos button { flex-direction: column; justify-content: center; padding: 1.1rem 0.4rem 0.9rem; gap: 0.6rem; font-size: 0.9688rem; }
 .logos img { width: 2.1rem; height: 2.1rem; object-fit: contain; }
 .skillmap button:hover { border-color: var(--edge); }
-.skillmap button:not(.lit) { opacity: 0.75; }
-.skillmap button:not(.lit):is(:hover, :focus-visible) { opacity: 1; }
-.skillmap .lit { background: var(--raised); }
+.logos button:not(.lit, :hover, :focus-visible) img { opacity: 0.75; }
+.skillmap .lit { background: #332d2f; border-color: var(--edge); }
 .skillmap [aria-pressed=true] { border-color: var(--mark); box-shadow: inset 0 0 0 1px var(--mark); }
 .logos button:not(.lit) img:not(.mono, .invert) { filter: grayscale(1) brightness(1.5); }
 
