@@ -26,6 +26,8 @@ export function initSurface(root, reducedMotion) {
 
   let yaw = 0.7, hover = -1, showTruth = false, visible = true, raf = 0, introTimer = 0;
   let W = 0, H = 0, cx = 0, cy = 0, scale = 0;
+  const goal = { cx: 0, cy: 0, scale: 0 };
+  const panel = root.querySelector('.surface-panel');
 
   function refit() {
     const out = fit(samples, points, { length: 0.19, confidence: true });
@@ -60,11 +62,11 @@ export function initSurface(root, reducedMotion) {
 
   function reset() {
     clearInterval(introTimer);
-    // Keep the front corner raised so it stays clear of the text below it.
-    do plate = randomPlate(); while (plate(1, 1) < 0.45);
+    plate = randomPlate();
     truth = Float32Array.from(points, (p) => plate(p.x, p.y));
     samples = [];
     setTruth(false);
+    layout();
     if (reducedMotion) {
       for (let i = 0; i < INTRO; i++) measureRandom();
       refit();
@@ -84,24 +86,45 @@ export function initSurface(root, reducedMotion) {
     W = r.width; H = r.height;
     canvas.width = W * dpr; canvas.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const wide = W > 860;
-    cx = wide ? W * 0.69 : W * 0.5;
-    cy = wide ? H * 0.37 : H * 0.45;
-    scale = wide ? Math.min(W * 0.4, H * 0.64) : Math.min(W * 0.6, H * 0.8);
+    layout(true);
     wake();
+  }
+
+  // Position of a grid point before scaling, relative to the surface centre.
+  function place(i, height, c, s) {
+    const x = points[i].x - 0.5, y = points[i].y - 0.5;
+    const ry = x * s + y * c;
+    const z = (height - 0.5) * 0.48;
+    const persp = 1 / (1 - ry * 0.28);
+    return [(x * c - y * s) * persp, (ry * 0.6 - z) * persp, ry * 0.758 + z * 0.652];
+  }
+
+  // Fit this surface into the free space: below the menu, above the text panel.
+  function layout(instant = false) {
+    if (!W) return;
+    const wide = W > 860;
+    const area = wide
+      ? { l: W * 0.41, r: W * 0.97, t: 84, b: panel.offsetTop - 28 }
+      : { l: W * 0.05, r: W * 0.95, t: 16, b: H - 20 };
+    const c = Math.cos(yaw), s = Math.sin(yaw);
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    for (let i = 0; i < size; i++) {
+      const [x, y] = place(i, truth[i], c, s);
+      x0 = Math.min(x0, x); x1 = Math.max(x1, x);
+      y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+    }
+    goal.scale = Math.min((area.r - area.l) / (x1 - x0), (area.b - area.t) / (y1 - y0)) * 0.94;
+    goal.cx = (area.l + area.r) / 2 - ((x0 + x1) / 2) * goal.scale;
+    goal.cy = (area.t + area.b) / 2 - ((y0 + y1) / 2) * goal.scale;
+    if (instant) ({ cx, cy, scale } = goal);
   }
 
   function project() {
     const c = Math.cos(yaw), s = Math.sin(yaw);
-    const tilt = 0.86, ct = Math.cos(tilt), st = Math.sin(tilt);
     for (let i = 0; i < size; i++) {
-      const x = points[i].x - 0.5, y = points[i].y - 0.5;
-      const rx = x * c - y * s, ry = x * s + y * c;
-      const z = (shown[i] - 0.5) * 0.52;
-      const depth = ry * st + z * ct;
-      const persp = 1 / (1 - ry * 0.28);
-      px[i] = cx + rx * scale * persp;
-      py[i] = cy + (ry * (1 - ct * 0.62) - z) * scale * persp;
+      const [x, y, depth] = place(i, shown[i], c, s);
+      px[i] = cx + x * scale;
+      py[i] = cy + y * scale;
       pz[i] = depth;
     }
   }
@@ -164,6 +187,10 @@ export function initSurface(root, reducedMotion) {
       shown[i] += dv * ease;
       shownConf[i] += dc * ease;
     }
+    if (Math.abs(goal.scale - scale) + Math.abs(goal.cx - cx) + Math.abs(goal.cy - cy) > 0.3) moving = true;
+    cx += (goal.cx - cx) * ease;
+    cy += (goal.cy - cy) * ease;
+    scale += (goal.scale - scale) * ease;
     draw();
     if (moving) wake();
   }
