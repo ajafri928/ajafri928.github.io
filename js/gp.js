@@ -1,5 +1,5 @@
 // A small Gaussian process regressor plus the shared heat ramp.
-// Used by the hero surface and by the vibration project demo.
+// Used by the vibration project demo.
 
 export function randomPlate(rand = Math.random) {
   // Sum of standing waves, like the modes of a vibrating plate.

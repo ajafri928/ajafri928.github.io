@@ -1,4 +1,3 @@
-import { initSurface } from './surface.js';
 import { initGuard, initHeatmap } from './demos.js';
 import { initFunk } from './funk.js';
 import { initRush } from './rush.js';
@@ -7,7 +6,6 @@ const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-initSurface($('.hero'), reducedMotion);
 initGuard($('.guard'), reducedMotion);
 initHeatmap($('.heatmap'));
 

@@ -76,26 +76,20 @@ h4 { font-size: 1rem; font-weight: 600; }
 .rail a:hover span, .rail a:focus-visible span { opacity: 1; transform: none; }
 
 /* Hero */
-.hero { position: relative; min-height: 100svh; overflow: hidden; }
-.hero > canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
-.hero-text {
-  position: relative; pointer-events: none; min-height: 100svh; max-width: 84rem; margin-inline: auto;
-  padding: 4rem var(--gutter) 3.25rem; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start;
-}
-.hero-text a { pointer-events: auto; }
+.hero { min-height: 100svh; display: grid; place-items: center; padding: 3rem var(--gutter); }
+.hero-text { display: flex; flex-direction: column; align-items: center; text-align: center; }
 h1 {
-  font: 400 clamp(4.4rem, 10.5vw, 9rem)/0.88 Shrikhand, Archivo, serif; letter-spacing: -0.01em; color: var(--gold);
+  font: 400 clamp(5rem, min(12.8vw, 32svh), 14rem)/0.88 Shrikhand, Archivo, serif; letter-spacing: -0.01em; color: var(--gold);
   text-shadow: 0.005em 0.005em 0 #96142f, 0.010em 0.010em 0 #96142f, 0.015em 0.015em 0 #96142f, 0.020em 0.020em 0 #96142f, 0.025em 0.025em 0 #96142f, 0.030em 0.030em 0 #96142f, 0.035em 0.035em 0 #96142f, 0.040em 0.040em 0 #96142f, 0.045em 0.045em 0 #96142f;
 }
-/* Left column stays in its half; the surface panel owns the right */
-.hero-text p, .roles, .actions { max-width: min(30rem, 50%); }
+h1 br { display: none; }
 .hero-text p, .roles li { text-wrap: pretty; }
-.hero-text p { margin-top: 1.6rem; font-size: 1.1563rem; }
-.roles { display: grid; gap: 0.6rem; margin-top: 1.25rem; }
+.hero-text p { margin-top: 2rem; font-size: 1.25rem; text-wrap: balance; }
+.roles { display: grid; gap: 0.6rem; margin-top: 1.5rem; text-align: left; }
 .roles li { display: flex; gap: 0.75rem; color: var(--soft); }
 .roles strong { color: var(--text); font-weight: 600; }
 .roles .i { margin-top: 0.17em; color: var(--gold); }
-.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.25rem; margin-top: 1.6rem; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem 1.25rem; margin-top: 2.25rem; }
 .button {
   display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.25rem; border-radius: 0.7rem;
   background: var(--gold); color: var(--bg); font-weight: 600; text-decoration: none; transition: background-color 0.2s;
@@ -107,7 +101,6 @@ h1 {
 .socials a { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border: 1px solid var(--line); border-radius: 0.7rem; background: var(--tile); transition: border-color 0.2s, background-color 0.2s; }
 .socials a:hover { border-color: var(--gold); background: var(--raised); }
 .socials img { width: 1.2rem; }
-.surface-caption { position: absolute; left: 50%; right: 3%; text-align: center; font-size: 0.875rem; color: var(--soft); pointer-events: none; }
 
 .switch button, .open, [data-copy] {
   display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.5rem 0.8rem; border-radius: 0.6rem;
@@ -326,12 +319,10 @@ dialog .when { color: var(--gold); font-weight: 500; }
   }
   .rail a { width: auto; min-width: 3.1rem; height: 3.3rem; padding: 0.35rem 0.3rem; align-content: center; gap: 0.15rem; }
   .rail span { position: static; opacity: 1; transform: none; padding: 0; background: none; color: inherit; font-size: 0.6875rem; font-stretch: 100%; }
-  .hero { display: flex; flex-direction: column; min-height: 0; }
-  .hero-text { min-height: 0; margin: 0; padding-top: 3rem; padding-bottom: 0; }
-  .hero-text p, .roles, .actions { max-width: 32rem; }
+  .hero { min-height: 0; padding-block: 4rem 1rem; }
+  h1 { font-size: clamp(4.6rem, 24vw, 11rem); }
+  h1 br { display: inline; }
   .hero-text p { font-size: 1.0625rem; margin-top: 1.25rem; }
-  .hero > canvas { position: relative; order: 2; height: 20rem; }
-  .surface-caption { position: static; order: 3; }
   .lanes, .chart-tools:not([hidden]) { grid-template-columns: 1fr; }
   .chart { height: 7rem; }
 }
