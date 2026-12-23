@@ -19,6 +19,14 @@ const SCENARIOS = {
   slow: { attack: true, shape: (t) => Math.max(0, t - 40) * 0.0185 },
 };
 
+const RESULTS = {
+  calm: [true, 'Gets it right', 'Learns that warmer is the new normal.'],
+  panic: [false, 'False alarm', 'Mistakes a warm room for an attack.'],
+  caught: [true, 'Catches it', 'Sounds the alarm and keeps it on.'],
+  forgot: [false, 'Gets fooled', 'Notices at first, then decides the attack is normal.'],
+  missed: [false, 'Gets fooled', 'Never notices. It learns the attack as normal.'],
+};
+
 export function simulate(name, tolerance) {
   const { shape, attack } = SCENARIOS[name];
   const rand = seeded(7);
@@ -36,18 +44,12 @@ export function simulate(name, tolerance) {
       centres.push(centre);
     });
     const alarmedAtEnd = alarms.filter((t) => t >= STEPS - 20).length > 10;
-    let verdict, good;
-    if (!attack) {
-      good = alarms.length < 4;
-      verdict = good ? 'Adapted to the warmer room' : 'False alarm on a warm room';
-    } else if (alarmedAtEnd) {
-      good = true;
-      verdict = 'Caught the attack';
-    } else {
-      good = false;
-      verdict = alarms.length ? 'Raised an alarm, then learned the attack as normal' : 'Never noticed, and learned the attack as normal';
-    }
-    return { centres, alarms, verdict, good };
+    let result;
+    if (!attack) result = alarms.length < 4 ? 'calm' : 'panic';
+    else if (alarmedAtEnd) result = 'caught';
+    else result = alarms.length ? 'forgot' : 'missed';
+    const [good, verdict, why] = RESULTS[result];
+    return { centres, alarms, good, verdict, why };
   };
   return { signal, fixed: run('fixed'), open: run('open'), guarded: run('guarded') };
 }
@@ -69,19 +71,21 @@ export function initGuard(root, reducedMotion) {
     out.textContent = (+slider.value).toFixed(1);
     for (const lane of lanes) {
       const r = result[lane.dataset.model];
-      const svg = lane.querySelector('svg');
+      const svg = lane.querySelector('.chart');
       svg.querySelector('.band').setAttribute('d',
         `M${line(r.centres, BAND).join('L')}L${line(r.centres, -BAND).reverse().join('L')}Z`);
       svg.querySelector('.signal').setAttribute('d', `M${line(result.signal).join('L')}`);
       svg.querySelector('.alarms').setAttribute('d',
         r.alarms.map((t) => `M${X(t).toFixed(1)} ${H - 7}v7`).join(''));
       const v = lane.querySelector('.verdict');
-      v.textContent = r.verdict;
+      v.querySelector('span').textContent = r.verdict;
+      v.querySelector('use').setAttribute('href', r.good ? '#i-circle-check' : '#i-circle-x');
+      lane.querySelector('.why').textContent = r.why;
       v.dataset.good = r.good;
       svg.setAttribute('aria-label', `${lane.querySelector('h4').textContent}: ${r.verdict}`);
       if (animate && !reducedMotion) {
         svg.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 1300, easing: 'linear' });
-        v.animate([{ opacity: 0 }, { opacity: 0, offset: 0.85 }, { opacity: 1 }], { duration: 1500 });
+        v.animate([{ opacity: 0, transform: 'scale(0.9)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'ease-out' });
       }
     }
   }
@@ -92,6 +96,14 @@ export function initGuard(root, reducedMotion) {
     render(true);
   }));
   slider.addEventListener('input', () => render(false));
+  const toggle = root.querySelector('[data-charts]');
+  toggle.addEventListener('click', () => {
+    const open = root.classList.toggle('charts');
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.querySelector('span').textContent = open ? 'Hide the charts' : 'Show the charts';
+    root.querySelector('.chart-tools').hidden = !open;
+    if (open) render(true);
+  });
   render(false);
 }
 
@@ -102,6 +114,7 @@ export function initHeatmap(root) {
   const slider = root.querySelector('input[type=range]');
   const pct = root.querySelector('[data-pct]');
   const score = root.querySelector('[data-r2]');
+  const close = root.querySelector('[data-close]');
   const N = 26;
   const points = [];
   for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) points.push({ x: i / (N - 1), y: j / (N - 1) });
@@ -136,7 +149,9 @@ export function initHeatmap(root) {
     paint(rebuilt, (i) => mean[i]);
     pct.textContent = `${slider.value}%`;
     // Scored only on the cells the model never saw.
-    score.textContent = Math.max(0, r2(missing.map((i) => truth[i]), missing.map((i) => mean[i]))).toFixed(3);
+const fitness = Math.max(0, r2(missing.map((i) => truth[i]), missing.map((i) => mean[i])));
+    score.textContent = `(R² ${fitness.toFixed(3)})`;
+    close.textContent = fitness > 0.97 ? 'Nearly perfect' : fitness > 0.85 ? 'Pretty close' : fitness > 0.5 ? 'Rough guess' : 'Way off';
   }
   slider.addEventListener('input', () => {
     if (!queued) { queued = true; requestAnimationFrame(render); }

@@ -21,6 +21,9 @@
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="i-soccer" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12.0 8.4 15.4 10.9 14.1 14.9 9.9 14.9 8.6 10.9ZM12.0 8.4L12.0 2.0M15.4 10.9L21.5 8.9M14.1 14.9L17.9 20.1M9.9 14.9L6.1 20.1M8.6 10.9L2.5 8.9"/></symbol>
     <symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8" /> <rect width="16" height="12" x="4" y="8" rx="2" /> <path d="M2 14h2" /> <path d="M20 14h2" /> <path d="M15 13v2" /> <path d="M9 13v2" /></symbol>
+    <symbol id="i-chart-line" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="m19 9-5 5-4-4-3 3" /></symbol>
+    <symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="m9 12 2 2 4-4" /></symbol>
+    <symbol id="i-circle-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="m15 9-6 6" /> <path d="m9 9 6 6" /></symbol>
     <symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="M14.4 14.4 9.6 9.6" /> <path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z" /> <path d="m21.5 21.5-1.4-1.4" /> <path d="M3.9 3.9 2.5 2.5" /> <path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z" /></symbol>
     <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3" /></symbol>
     <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /></symbol>
@@ -102,46 +105,64 @@
     </section>
 
     <section class="section" id="research">
-      <div class="research-intro">
-        <h2>How should an AI system decide when to change its mind?</h2>
-        <p>That's my research, funded by a $1,500 university grant. I'm designing a model that adapts to normal change but refuses to learn from an attack.</p>
-      </div>
+      <h2>Research</h2>
+      <p class="lead">I'm teaching AI to tell normal change from an attack.</p>
+      <p class="intro">AI that watches over machines has to keep learning as things change. But if it learns from everything, a hacker can slowly teach it that an attack is normal. I won a $1,500 university grant to build one that's harder to fool.</p>
       <div class="tile guard">
-        <div class="guard-controls">
-          <h3><svg class="i" aria-hidden="true"><use href="#i-shield-check"/></svg>Try to get an attack past the guard</h3>
-          <div class="switch" role="group" aria-label="What happens to the sensor">
-            <button type="button" data-scenario="warm" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-thermometer"/></svg>Room warms up</button>
-            <button type="button" data-scenario="sudden" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-zap"/></svg>Sudden attack</button>
-            <button type="button" data-scenario="slow" aria-pressed="true"><svg class="i" aria-hidden="true"><use href="#i-hourglass"/></svg>Slow attack</button>
-          </div>
+        <h3>Pick what happens to the machine, and see which AI gets it right</h3>
+        <div class="switch" role="group" aria-label="What happens to the machine">
+          <button type="button" data-scenario="warm" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-thermometer"/></svg>The room warms up</button>
+          <button type="button" data-scenario="sudden" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-zap"/></svg>A sudden attack</button>
+          <button type="button" data-scenario="slow" aria-pressed="true"><svg class="i" aria-hidden="true"><use href="#i-hourglass"/></svg>A slow, sneaky attack</button>
+        </div>
+        <div class="lanes" aria-live="polite">
+          <article data-model="fixed">
+            <h4>AI that never learns</h4>
+            <p class="verdict"><svg class="i" aria-hidden="true"><use href="#i-circle-check"/></svg><span></span></p>
+            <p class="why"></p>
+            <svg class="chart" viewBox="0 0 600 120" preserveAspectRatio="none" role="img"><path class="band"/><path class="signal"/><path class="alarms"/></svg>
+          </article>
+          <article data-model="open">
+            <h4>AI that always learns</h4>
+            <p class="verdict"><svg class="i" aria-hidden="true"><use href="#i-circle-check"/></svg><span></span></p>
+            <p class="why"></p>
+            <svg class="chart" viewBox="0 0 600 120" preserveAspectRatio="none" role="img"><path class="band"/><path class="signal"/><path class="alarms"/></svg>
+          </article>
+          <article data-model="guarded">
+            <h4>My approach</h4>
+            <p class="verdict"><svg class="i" aria-hidden="true"><use href="#i-circle-check"/></svg><span></span></p>
+            <p class="why"></p>
+            <svg class="chart" viewBox="0 0 600 120" preserveAspectRatio="none" role="img"><path class="band"/><path class="signal"/><path class="alarms"/></svg>
+          </article>
+        </div>
+        <div class="guard-foot">
+          <p class="soft">A simple demo of the idea. The real research is still in progress.</p>
+          <button type="button" class="open" data-charts aria-expanded="false" aria-controls="chart-tools"><svg class="i" aria-hidden="true"><use href="#i-chart-line"/></svg><span>Show the charts</span></button>
+        </div>
+        <div class="chart-tools" id="chart-tools" hidden>
+          <p class="key"><span class="k-signal">Sensor reading</span><span class="k-band">What the AI thinks is normal</span><span class="k-alarm">Alarm</span></p>
           <label class="slider">
-            <span>Guard tolerance <output>1.6</output></span>
+            <span>My approach, stricter or looser <output>1.6</output></span>
             <input type="range" min="0.4" max="4" step="0.1" value="1.6">
-            <small><span>Strict</span><span>Lenient</span></small>
+            <small><span>Strict</span><span>Loose</span></small>
           </label>
         </div>
-        <div class="lanes">
-          <article data-model="fixed"><h4>Trained once</h4><svg viewBox="0 0 600 120" preserveAspectRatio="none" role="img"><path class="band"/><path class="signal"/><path class="alarms"/></svg><p class="verdict"></p></article>
-          <article data-model="open"><h4>Always learning</h4><svg viewBox="0 0 600 120" preserveAspectRatio="none" role="img"><path class="band"/><path class="signal"/><path class="alarms"/></svg><p class="verdict"></p></article>
-          <article data-model="guarded"><h4>Guarded</h4><svg viewBox="0 0 600 120" preserveAspectRatio="none" role="img"><path class="band"/><path class="signal"/><path class="alarms"/></svg><p class="verdict"></p></article>
-        </div>
-        <p class="key"><span class="k-signal">Sensor reading</span><span class="k-band">What the model thinks is normal</span><span class="k-alarm">Alarm</span></p>
-        <p class="soft note">A simplified simulation of the idea, not results from the study.</p>
       </div>
     </section>
 
     <section class="section" id="projects">
       <h2>Projects</h2>
+      <p class="intro">Things I've built, on my own and with teams.</p>
       <div class="bento">
         <article class="tile project wide" id="vibration">
           <div class="heatmap">
-            <figure><canvas role="img" aria-label="Heatmap with missing cells"></canvas><figcaption>What the model gets</figcaption></figure>
-            <figure><canvas role="img" aria-label="Heatmap rebuilt by the model"></canvas><figcaption>What it rebuilds</figcaption></figure>
-            <label class="slider"><span>Data available <b data-pct>40%</b></span><input type="range" min="2" max="60" value="40"></label>
-            <p class="score">R² on missing cells <b data-r2></b></p>
+            <figure><canvas role="img" aria-label="Heatmap with missing cells"></canvas><figcaption>What the AI sees</figcaption></figure>
+            <figure><canvas role="img" aria-label="Heatmap rebuilt by the model"></canvas><figcaption>What it fills in</figcaption></figure>
+            <label class="slider"><span>Data it gets <b data-pct>40%</b></span><input type="range" min="2" max="60" value="40"></label>
+            <p class="score"><span>How close it got <small data-r2></small></span><b data-close></b></p>
           </div>
           <div class="project-foot">
-            <div><h3>Vibration data reconstruction</h3><p>First of 12 teams at the Asset Hackathon. Drag the slider to try the method.</p></div>
+            <div><h3>Filling in missing sensor data</h3><p>My team won first place out of 12 at the Asset Hackathon. Drag the slider to hide data and watch the AI fill it in.</p></div>
             <button type="button" class="open" data-open="d-vibration">Details<svg class="i" aria-hidden="true"><use href="#i-maximize-2"/></svg></button>
           </div>
         </article>
@@ -149,7 +170,7 @@
         <article class="tile project narrow" id="lifeline">
           <div class="phones-crop" aria-hidden="true"><img src="assets/lifeline-active-task.webp" alt="" width="520" height="1126"><img src="assets/lifeline-tracker.webp" alt="" width="520" height="1126"></div>
           <div class="project-foot stacked">
-            <div><h3>Lifeline Link</h3><p>A Java app that matches hurricane victims with shelters and volunteers.</p></div>
+            <div><h3>Lifeline Link</h3><p>An app that matches hurricane victims with shelters and volunteers. I built sign-up and profiles, and wrote 222 tests.</p></div>
             <div class="card-links">
               <a class="open" href="https://youtu.be/MDycfZbxTks" aria-label="Demo of Lifeline Link"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>Demo</a>
               <a class="open" href="https://github.com/ajafri928/Hurricane-Relief-System" aria-label="Code for Lifeline Link"><svg class="i" aria-hidden="true"><use href="#i-code"/></svg>Code</a>
@@ -164,7 +185,7 @@
             <div class="line ai"><img src="assets/logos/gemini.svg" alt="" class="mono"><span class="bars"></span></div>
           </div>
           <div class="project-foot">
-            <div><h3>AI sales role-play trainer</h3><p>Marketing students practice selling out loud to an AI buyer.</p></div>
+            <div><h3>AI sales role-play trainer</h3><p>Students practice a sales pitch out loud, and an AI plays the customer. I'm building the screens instructors use.</p></div>
             <button type="button" class="open" data-open="d-trainer">Details<svg class="i" aria-hidden="true"><use href="#i-maximize-2"/></svg></button>
           </div>
         </article>
@@ -181,11 +202,12 @@
 
     <section class="section" id="skills">
       <h2>Skills</h2>
-      <p class="intro">Pick a skill or a project to see how they connect.</p>
+      <p class="intro">Click a skill to see where I've used it, or a project to see what went into it.</p>
+      <p class="skill-status" aria-live="polite" id="skill-status"></p>
       <div class="skillmap">
         <div class="places" role="group" aria-label="Projects">
-          <button type="button" data-place="research"><svg class="i" aria-hidden="true"><use href="#i-shield-check"/></svg><span>Guarded adaptive AI</span></button>
-          <button type="button" data-place="vibration"><svg class="i" aria-hidden="true"><use href="#i-activity"/></svg><span>Vibration reconstruction</span></button>
+          <button type="button" data-place="research"><svg class="i" aria-hidden="true"><use href="#i-shield-check"/></svg><span>AI security research</span></button>
+          <button type="button" data-place="vibration"><svg class="i" aria-hidden="true"><use href="#i-activity"/></svg><span>Missing sensor data</span></button>
           <button type="button" data-place="lifeline"><svg class="i" aria-hidden="true"><use href="#i-life-buoy"/></svg><span>Lifeline Link</span></button>
           <button type="button" data-place="trainer"><svg class="i" aria-hidden="true"><use href="#i-mic"/></svg><span>AI sales trainer</span></button>
           <button type="button" data-place="rush"><svg class="i" aria-hidden="true"><use href="#i-gamepad-2"/></svg><span>Obstacle Rush</span></button>
@@ -203,7 +225,6 @@
           <button type="button" data-used="rush"><img src="assets/logos/unity.svg" alt="" class="mono">Unity</button>
         </div>
       </div>
-      <p class="sr" aria-live="polite" id="skill-status"></p>
     </section>
 
     <section class="section" id="contact">
@@ -223,11 +244,11 @@
   </main>
 
   <dialog id="d-vibration" aria-labelledby="t-vibration">
-    <header class="d-head"><h2 id="t-vibration">Vibration data reconstruction</h2><button type="button" class="close" aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></header>
+    <header class="d-head"><h2 id="t-vibration">Filling in missing sensor data</h2><button type="button" class="close" aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></header>
     <div class="d-body">
     <p class="when">Asset Hackathon, April 2026</p>
     <dl class="facts"><div><dt>Place</dt><dd>1st of 12</dd></div><div><dt>R² with 40% of the data</dt><dd>0.996</dd></div><div><dt>Team</dt><dd>4 people</dd></div></dl>
-    <p>Vibration sensors can tell when an older person falls, and where. When readings go missing, that gets much harder. Our team filled in the gaps with Gaussian process regression, and stayed above R² = 0.98 at all three difficulty levels.</p>
+    <p>Vibration sensors can tell when an older person falls, and where. When readings go missing, that gets much harder. Our team filled in the gaps using Gaussian process regression, a way of making smart guesses from nearby data. We scored above 0.98 out of 1 (R²) at all three difficulty levels.</p>
     <div class="results">
       <figure><img src="assets/vibration-rebuilt.webp" alt="Striped vibration heatmap with bright blue lines marking the rows the model filled in" loading="lazy" width="478" height="412"><figcaption>Rebuilt data. Blue lines are readings we filled in.</figcaption></figure>
       <figure><img src="assets/vibration-uncertainty.webp" alt="Dark heatmap with bright blocks where the model was least certain" loading="lazy" width="478" height="412"><figcaption>Where the model was less sure. Brighter means less certain.</figcaption></figure>

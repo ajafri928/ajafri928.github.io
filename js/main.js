@@ -76,8 +76,9 @@ function choose(button) {
     b.classList.toggle('lit', lit.includes(b));
     b.setAttribute('aria-pressed', String(b === button));
   });
-  const names = lit.slice(1).map((b) => b.textContent.trim()).join(', ');
-  status.textContent = `${button.textContent.trim()}: ${names}`;
+  const names = new Intl.ListFormat('en').format(lit.slice(1).map((b) => b.textContent.trim()));
+  const name = button.textContent.trim();
+  status.textContent = isSkill ? `Where I've used ${name}: ${names}.` : `${name} uses ${names}.`;
 }
 [...skills, ...places].forEach((b) => b.addEventListener('click', () => choose(b)));
 choose(skills[0]);
