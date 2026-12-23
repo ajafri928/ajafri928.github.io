@@ -1,6 +1,7 @@
 import { initSurface } from './surface.js';
 import { initGuard, initHeatmap } from './demos.js';
 import { initJuggle } from './juggle.js';
+import { initRush } from './rush.js';
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -32,6 +33,7 @@ addEventListener('pointermove', (e) => {
 }, { passive: true });
 
 initJuggle($('.soccer'));
+initRush($('.course'), $('#d-rush'));
 
 /* Voice bars in the trainer tile */
 $$('.bars').forEach((bars, row) => {

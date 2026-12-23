@@ -185,17 +185,10 @@
         </article>
 
         <article class="tile project narrow" id="obstacle-rush">
-          <svg class="course" viewBox="0 0 600 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <path d="M0 220 230 60h140l230 160z" fill="#3b101b"/>
-            <path d="M300 60v160" stroke="#ffce7c" stroke-width="3" stroke-dasharray="6 12" opacity=".45"/>
-            <g><path d="M232 74h44v26h-44z" fill="#d63e30"/><path d="M232 74l8-7h44l-8 7z" fill="#f68e46"/><path d="M276 74l8-7v26l-8 7z" fill="#96142f"/></g>
-            <g><path d="M344 104h62v38h-62z" fill="#d63e30"/><path d="M344 104l-10-9h62l10 9z" fill="#f68e46"/><path d="M344 104l-10-9v38l10 9z" fill="#96142f"/></g>
-            <ellipse cx="258" cy="196" rx="24" ry="5" fill="#20070f"/>
-            <circle class="ball" cx="258" cy="172" r="21" fill="#ffce7c"/>
-          </svg>
+          <canvas class="course" aria-hidden="true"></canvas>
           <div class="project-foot">
-            <div><h3>Obstacle Rush</h3><p>A physics-based 3D obstacle game built in Unity.</p></div>
-            <button type="button" class="open" data-open="d-rush">Details<svg class="i" aria-hidden="true"><use href="#i-maximize-2"/></svg></button>
+            <div><h3>Obstacle Rush</h3><p>A 3D game I built in Unity. Grab all 12 pickups before the enemy catches you.</p></div>
+            <button type="button" class="open" data-open="d-rush">Play<svg class="i" aria-hidden="true"><use href="#i-play"/></svg></button>
           </div>
         </article>
       </div>
@@ -291,9 +284,12 @@
   <dialog id="d-rush" aria-labelledby="t-rush">
     <button type="button" class="close" aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
     <h2 id="t-rush">Obstacle Rush</h2>
-    <p class="when">3D game, December 2025</p>
-    <p>A physics-based obstacle game in Unity. I built the player movement, enemy AI, collision detection, win and lose logic, scene management and live interface, then tuned the controls and difficulty.</p>
-    <ul class="tags"><li>Unity</li><li>C#</li></ul>
+    <p class="when">3D Unity game, December 2025</p>
+    <div class="rush-bar"><p class="rush-status strong" role="status">Collect all 12 to win</p><button type="button" class="open rush-restart">Restart</button></div>
+    <canvas class="rush" tabindex="0" autofocus role="img" aria-label="Obstacle Rush mini game. Move with the arrow keys, press space to restart."></canvas>
+    <p class="soft">Arrow keys or WASD to move, space to restart. On a phone, hold where you want to roll. This is a mini browser version. The original is a full 3D game.</p>
+    <p>In the original, the ball moves with real physics, the enemy finds its own way around the obstacles, and the game tracks your pickups, wins and losses. I built it in C#, then tuned the controls and difficulty.</p>
+    <ul class="tags"><li>Unity</li><li>C#</li><li>NavMesh pathfinding</li><li>Rigidbody physics</li></ul>
   </dialog>
 
   <script type="module" src="js/main.js"></script>
