@@ -1,6 +1,5 @@
 import { initSurface } from './surface.js';
 import { initGuard, initHeatmap } from './demos.js';
-import { initJuggle } from './juggle.js';
 import { initFunk } from './funk.js';
 import { initRush } from './rush.js';
 
@@ -34,7 +33,6 @@ addEventListener('pointermove', (e) => {
 }, { passive: true });
 
 initFunk($('.funk'), reducedMotion);
-initJuggle($('.soccer'));
 initRush($('.course'), $('#d-rush'));
 
 /* Voice bars in the trainer tile */
